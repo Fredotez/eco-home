@@ -18,8 +18,16 @@ export function ContactSection({
 
   return (
     <section id="contact" className={styles.contactSection}>
+      <div className={styles.contactCopy}>
+        <p className={styles.contactEyebrow}>Free project estimate</p>
+        <h2 className={styles.contactHeading}>{contact.heading}</h2>
+        <p className={styles.contactDescription}>{contact.description}</p>
+        <div className={styles.contactLinks}>
+          <a href="tel:+13433140177">{contact.phone}</a>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </div>
+      </div>
       <ContactForm
-        contact={contact}
         services={services}
         selectedService={selectedService}
         onSelectedServiceChange={onSelectedServiceChange}

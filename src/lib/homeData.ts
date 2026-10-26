@@ -31,6 +31,22 @@ export const services: ServiceItem[] = [
         priceEstimate: "From $120/hr",
         image: "/img/Moving.jpg",
         alt: "Moving labor and transition support",
+        href: "/moving",
+    },
+    {
+        title: "Interlock Installation & Paver Sealing",
+        description:
+            "Build patios, walkways and entrances with careful base preparation, or refresh existing pavers with cleaning, joint re-sanding and sealing.",
+        offerings: [
+            "Patios, walkways and front entrances",
+            "Excavation and compacted base preparation",
+            "Grading and drainage planning",
+            "Interlock cleaning, re-sanding and paver sealing",
+        ],
+        priceEstimate: "From $25/sq. ft.",
+        image: "/img/Interlock-Hero.png",
+        alt: "Finished interlock paver driveway at a brick home",
+        href: "/interlock",
     },
     {
         title: "Junk Removal & Property Clearing",
@@ -214,9 +230,9 @@ export const whyChoose: WhyChooseItem[] = [
 ];
 
 export const contactSection: ContactSection = {
-    heading: "Ready to improve your home?",
+    heading: "Tell us what your property needs.",
     description:
-        "Contact Eco-Home for a free estimate on moving, home improvements, property care, or seasonal services.",
+        "Share the service, location, approximate size and timing. Photos and measurements help us prepare a more useful first response.",
     phone: "+1 (343) 314-0177",
     email: "info@ecohomeservices.ca",
     requestOptions: services.map((service) => service.title),

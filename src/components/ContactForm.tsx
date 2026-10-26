@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import styles from "../app/page.module.css";
-import type { ContactSection } from "../types/home";
 import type { ServiceItem } from "../types/home";
 
 type FormState = {
@@ -15,12 +14,10 @@ type FormState = {
 };
 
 export function ContactForm({
-  contact,
   services,
   selectedService,
   onSelectedServiceChange,
 }: {
-  contact: ContactSection;
   services: ServiceItem[];
   selectedService?: ServiceItem;
   onSelectedServiceChange: (title: string) => void;
@@ -64,13 +61,6 @@ export function ContactForm({
 
   return (
     <div className={styles.contactFormCard}>
-      <div className={styles.formHeader}>
-        <p className={styles.contactEyebrow}>Get in touch</p>
-        <h2 className={styles.contactHeading}>{contact.heading}</h2>
-        <p className={styles.contactDescription}>{contact.description}</p>
-        <p>{contact.phone} &middot; {contact.email}</p>
-      </div>
-
       <form className={styles.contactForm} onSubmit={handleSubmit}>
         <div className={styles.formGrid}>
           <label className={styles.formField}>
@@ -105,17 +95,29 @@ export function ContactForm({
 
         <label className={styles.formLabel}>
           Additional details (optional)
-          <textarea className={styles.formTextarea} value={form.message}
+          <textarea className={styles.formTextarea}
+            placeholder="Address or neighbourhood, dimensions, timing and any useful details"
+            value={form.message}
             onChange={(event) => setForm({ ...form, message: event.target.value })} />
         </label>
 
+        <label className={styles.consentField}>
+          <input type="checkbox" required />
+          I agree that Eco-Home Services may use my information to respond to
+          this request.
+        </label>
+
         <button type="submit" disabled={isSending} aria-busy={isSending} className={styles.submitButton}>
-          {isSending ? "Sending..." : "Submit request"}
+          {isSending ? "Sending..." : "Request My Quote"}
         </button>
+        <p className={styles.formNote} aria-live="polite">
+          {submitted
+            ? "Thanks! Your quote request was received."
+            : "We will use the details provided to prepare the next steps."}
+        </p>
       </form>
 
-      {error ? <div className={styles.formError}>{error}</div> : null}
-      {submitted ? <div className={styles.formSuccess}>Thanks! Your quote request was received.</div> : null}
+      {error ? <div className={styles.formError} role="alert">{error}</div> : null}
     </div>
   );
 }
