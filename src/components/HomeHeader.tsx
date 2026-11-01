@@ -78,10 +78,10 @@ export function HomeHeader() {
           onClick={closeMenus}
         >
           <Image
-            src="/img/Logo-Green.png"
+            src="/img/Logo-Reference.png"
             alt="Eco-Home Services"
-            width={64}
-            height={64}
+            width={160}
+            height={66}
             className={styles.brandLogo}
           />
         </Link>

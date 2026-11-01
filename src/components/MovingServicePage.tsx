@@ -10,7 +10,7 @@ type CrewPackage = {
   name: string;
   badge?: string;
   description: string;
-  rates: [string, string, string];
+  rates: [number, number, number];
 };
 
 const crewPackages: CrewPackage[] = [
@@ -19,7 +19,7 @@ const crewPackages: CrewPackage[] = [
     name: "Maple Rookies",
     description:
       "Straightforward, no-frills moving support for customers who need reliable loading, transportation and unloading.",
-    rates: ["$120", "$180", "$240"],
+    rates: [120, 180, 240],
   },
   {
     rank: "Rank 2",
@@ -27,22 +27,358 @@ const crewPackages: CrewPackage[] = [
     badge: "Best Value",
     description:
       "Trained professionals with furniture assembly, packing support and skilled handling included in the service level.",
-    rates: ["$145", "$205", "$265"],
+    rates: [145, 205, 265],
   },
   {
     rank: "Rank 3",
     name: "Maple All-Stars",
     description:
       "Top-performing movers with unpacking, minor furniture repair options and complete home setup support.",
-    rates: ["$190", "$250", "$310"],
+    rates: [190, 250, 310],
   },
   {
     rank: "Rank 4",
     name: "Maple League",
     description:
       "White-glove moving support for luxury handling, detailed placement and the highest level of service.",
-    rates: ["$260", "$320", "$380"],
+    rates: [260, 320, 380],
   },
+];
+
+const truckOptions = [
+  { size: "15 ft", price: 150 },
+  { size: "20 ft", price: 200 },
+  { size: "26 ft", price: 250 },
+];
+
+type HandlingOption = {
+  id: string;
+  category: string;
+  name: string;
+  priceLabel: string;
+  minPrice: number | null;
+  maxPrice: number | null;
+  note?: string;
+};
+
+const applianceOptions: HandlingOption[] = [
+  {
+    id: "single-door-refrigerator",
+    category: "Appliances",
+    name: "Standard single-door refrigerator",
+    priceLabel: "From $50",
+    minPrice: 50,
+    maxPrice: null,
+  },
+  {
+    id: "large-refrigerator",
+    category: "Appliances",
+    name: "Large French-door or side-by-side refrigerator",
+    priceLabel: "$85–$125",
+    minPrice: 85,
+    maxPrice: 125,
+  },
+  {
+    id: "compact-refrigerator-freezer",
+    category: "Appliances",
+    name: "Compact refrigerator or small freezer",
+    priceLabel: "$0–$35",
+    minPrice: 0,
+    maxPrice: 35,
+    note: "Manageable units may be included in regular hourly labour.",
+  },
+  {
+    id: "upright-chest-freezer",
+    category: "Appliances",
+    name: "Large upright or chest freezer",
+    priceLabel: "$50–$85",
+    minPrice: 50,
+    maxPrice: 85,
+  },
+  {
+    id: "front-load-washer",
+    category: "Appliances",
+    name: "Front-load washing machine",
+    priceLabel: "$65–$85",
+    minPrice: 65,
+    maxPrice: 85,
+  },
+  {
+    id: "top-load-washer",
+    category: "Appliances",
+    name: "Top-load washing machine",
+    priceLabel: "$50–$65",
+    minPrice: 50,
+    maxPrice: 65,
+  },
+  {
+    id: "standard-dryer",
+    category: "Appliances",
+    name: "Standard dryer",
+    priceLabel: "$35–$50",
+    minPrice: 35,
+    maxPrice: 50,
+  },
+  {
+    id: "washer-dryer-pair",
+    category: "Appliances",
+    name: "Washer-and-dryer pair",
+    priceLabel: "$100–$125 per pair",
+    minPrice: 100,
+    maxPrice: 125,
+    note:
+      "Each pair covers one washer and one dryer and replaces their individual handling fees. Select separate units only for additional appliances.",
+  },
+  {
+    id: "stacked-laundry-centre",
+    category: "Appliances",
+    name: "Stacked laundry centre",
+    priceLabel: "$100–$150",
+    minPrice: 100,
+    maxPrice: 150,
+  },
+  {
+    id: "standard-range",
+    category: "Appliances",
+    name: "Standard stove or range",
+    priceLabel: "$50–$75",
+    minPrice: 50,
+    maxPrice: 75,
+  },
+  {
+    id: "oversized-range",
+    category: "Appliances",
+    name: "Oversized professional range",
+    priceLabel: "Custom quote",
+    minPrice: null,
+    maxPrice: null,
+  },
+  {
+    id: "dishwasher",
+    category: "Appliances",
+    name: "Dishwasher",
+    priceLabel: "$35–$50",
+    minPrice: 35,
+    maxPrice: 50,
+    note: "Already disconnected and removed from cabinetry.",
+  },
+];
+
+const additionalHandlingOptions: HandlingOption[] = [
+  {
+    id: "treadmill",
+    category: "Fitness Equipment",
+    name: "Treadmill",
+    priceLabel: "$75–$125",
+    minPrice: 75,
+    maxPrice: 125,
+    note: "Disassembly and reassembly are assessed separately.",
+  },
+  {
+    id: "elliptical-exercise-bike",
+    category: "Fitness Equipment",
+    name: "Elliptical or heavy exercise bike",
+    priceLabel: "$50–$100",
+    minPrice: 50,
+    maxPrice: 100,
+    note: "Disassembly and reassembly are assessed separately.",
+  },
+  {
+    id: "home-gym-weight-machine",
+    category: "Fitness Equipment",
+    name: "Home gym or weight machine",
+    priceLabel: "$150–$300",
+    minPrice: 150,
+    maxPrice: 300,
+    note: "Disassembly and reassembly are assessed separately.",
+  },
+  {
+    id: "heavy-wood-cabinet",
+    category: "Heavy Furniture & Safes",
+    name: "Exceptionally heavy solid-wood cabinet or armoire",
+    priceLabel: "$50–$100",
+    minPrice: 50,
+    maxPrice: 100,
+  },
+  {
+    id: "stone-tabletop",
+    category: "Heavy Furniture & Safes",
+    name: "Marble, granite or stone tabletop",
+    priceLabel: "$100–$200",
+    minPrice: 100,
+    maxPrice: 200,
+  },
+  {
+    id: "powered-reclining-sofa",
+    category: "Heavy Furniture & Safes",
+    name: "Large powered reclining sofa requiring special handling",
+    priceLabel: "$50–$100",
+    minPrice: 50,
+    maxPrice: 100,
+  },
+  {
+    id: "safe-150-300",
+    category: "Heavy Furniture & Safes",
+    name: "Safe weighing approximately 150–300 lb",
+    priceLabel: "$100–$175",
+    minPrice: 100,
+    maxPrice: 175,
+  },
+  {
+    id: "safe-over-300",
+    category: "Heavy Furniture & Safes",
+    name: "Safe over 300 lb",
+    priceLabel: "Custom quote",
+    minPrice: null,
+    maxPrice: null,
+  },
+  {
+    id: "small-upright-piano",
+    category: "Specialty Items",
+    name: "Small upright piano",
+    priceLabel: "$150–$200",
+    minPrice: 150,
+    maxPrice: 200,
+    note:
+      "Subject to assessment, crew capability and suitable equipment; availability must be confirmed.",
+  },
+  {
+    id: "large-upright-piano",
+    category: "Specialty Items",
+    name: "Large upright piano",
+    priceLabel: "$250–$350",
+    minPrice: 250,
+    maxPrice: 350,
+    note:
+      "Subject to assessment, crew capability and suitable equipment; availability must be confirmed.",
+  },
+  {
+    id: "grand-piano",
+    category: "Specialty Items",
+    name: "Baby grand or grand piano",
+    priceLabel: "Specialist assessment and custom quote",
+    minPrice: null,
+    maxPrice: null,
+  },
+  {
+    id: "pool-table",
+    category: "Specialty Items",
+    name: "Pool table",
+    priceLabel: "Custom quote",
+    minPrice: null,
+    maxPrice: null,
+  },
+  {
+    id: "hot-tub",
+    category: "Specialty Items",
+    name: "Hot tub",
+    priceLabel: "Custom quote",
+    minPrice: null,
+    maxPrice: null,
+  },
+  {
+    id: "commercial-appliance",
+    category: "Specialty Items",
+    name: "Commercial appliances",
+    priceLabel: "Custom quote",
+    minPrice: null,
+    maxPrice: null,
+  },
+  {
+    id: "large-aquarium",
+    category: "Specialty Items",
+    name: "Large aquarium",
+    priceLabel: "Custom quote",
+    minPrice: null,
+    maxPrice: null,
+  },
+];
+
+const handlingOptions = [...applianceOptions, ...additionalHandlingOptions];
+
+const handlingCategories = [
+  {
+    title: "Appliances",
+    note:
+      "A washer-and-dryer pair price covers one of each and replaces individual handling fees. Select separate units only for additional appliances.",
+  },
+  {
+    title: "Fitness Equipment",
+    note: "Disassembly and reassembly are assessed separately.",
+  },
+  {
+    title: "Heavy Furniture & Safes",
+    note:
+      "Ordinary couches, beds, dressers and dining furniture are generally handled within the regular hourly moving rate. Special fees apply only when additional handling is required.",
+  },
+  {
+    title: "Specialty Items",
+    note:
+      "Specialty services are subject to assessment, crew capability and suitable equipment. Availability and handling requirements must be confirmed before booking.",
+  },
+];
+
+const specialtyPricing = [
+  {
+    title: "Appliances",
+    items: applianceOptions.map((item) => [
+      item.name,
+      item.note ? `${item.priceLabel}; ${item.note}` : item.priceLabel,
+    ]),
+  },
+  {
+    title: "Fitness Equipment",
+    items: [
+      ["Treadmill", "$75–$125"],
+      ["Elliptical or heavy exercise bike", "$50–$100"],
+      ["Home gym or weight machine", "$150–$300"],
+    ],
+    note: "Disassembly and reassembly are assessed separately.",
+  },
+  {
+    title: "Heavy Furniture & Safes",
+    items: [
+      ["Exceptionally heavy solid-wood cabinet or armoire", "$50–$100"],
+      ["Marble, granite or stone tabletop", "$100–$200"],
+      ["Large powered reclining sofa requiring special handling", "$50–$100"],
+      ["Safe weighing approximately 150–300 lb", "$100–$175"],
+      ["Safe over 300 lb", "Custom quote"],
+    ],
+    note:
+      "Ordinary couches, beds, dressers and dining furniture are generally handled within the regular hourly moving rate. Special fees apply only when additional handling is required.",
+  },
+  {
+    title: "Specialty Items",
+    items: [
+      ["Small upright piano", "$150–$200"],
+      ["Large upright piano", "$250–$350"],
+      ["Baby grand or grand piano", "Specialist assessment and custom quote"],
+      ["Pool table", "Custom quote"],
+      ["Hot tub", "Custom quote"],
+      ["Commercial appliances", "Custom quote"],
+      ["Large aquarium", "Custom quote"],
+    ],
+    note:
+      "Specialty services are subject to assessment, crew capability and suitable equipment. Availability and handling requirements must be confirmed before booking.",
+  },
+];
+
+const pricingPrinciples = [
+  "One handling surcharge per item covers pickup and delivery combined.",
+  "Regular hourly moving labour and quoted truck/travel charges apply separately.",
+  "Appliance, oversized-item and weight fees are not stacked for the same handling requirement.",
+  "Bundle pricing replaces individual handling fees.",
+  "Straightforward ground-floor or suitable elevator access is assumed.",
+  "Standalone appliance deliveries receive a complete quote covering labour, transport, access and handling.",
+  "Final fees are confirmed in writing before booking.",
+];
+
+const preparationChecklist = [
+  "Appliances must be empty, disconnected, drained or defrosted as appropriate.",
+  "Prepare washing machines according to the manufacturer’s transport instructions.",
+  "Plumbing, gas and electrical disconnection or reconnection are not included.",
+  "Provide the item’s make/model, estimated weight, dimensions and photos.",
+  "Include photos of stairs, landings, doorways and access at both addresses.",
 ];
 
 const includedServices = [
@@ -88,13 +424,26 @@ const movingQuestions = [
   {
     question: "Do you move specialty items?",
     answer:
-      "Tell us about pianos, safes, artwork or high-value items so we can confirm the right crew and equipment.",
+      "Tell us about specialty items so we can assess the request, crew capability and suitable equipment before confirming whether it can be accommodated.",
   },
 ];
 
+const currency = new Intl.NumberFormat("en-CA", {
+  style: "currency",
+  currency: "CAD",
+  maximumFractionDigits: 0,
+});
+
 export function MovingServicePage() {
-  const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
+  const [selectedPackage, setSelectedPackage] = useState<string>(
+    crewPackages[0].name,
+  );
   const [moverCount, setMoverCount] = useState("2");
+  const [truckSize, setTruckSize] = useState(truckOptions[0].size);
+  const [movingHours, setMovingHours] = useState("3");
+  const [handlingQuantities, setHandlingQuantities] = useState<
+    Record<string, number>
+  >({});
   const [contact, setContact] = useState({
     firstName: "",
     lastName: "",
@@ -109,10 +458,111 @@ export function MovingServicePage() {
   const selectedCrew = crewPackages.find(
     (crew) => crew.name === selectedPackage,
   );
-  const selectedRate = selectedCrew?.rates[Number(moverCount) - 2];
+  const selectedRate =
+    selectedCrew?.rates[Number(moverCount) - 2] ??
+    crewPackages[0].rates[Number(moverCount) - 2] ??
+    crewPackages[0].rates[0];
+  const selectedTruck =
+    truckOptions.find((truck) => truck.size === truckSize) ?? truckOptions[0];
+  const estimatedHours = Math.max(3, Number(movingHours) || 3);
+  const selectedHandlingItems = handlingOptions.flatMap((item) => {
+    const quantity = handlingQuantities[item.id] ?? 0;
+    return quantity > 0 ? [{ ...item, quantity }] : [];
+  });
+  const handlingSubtotal = selectedHandlingItems.reduce(
+    (total, appliance) => ({
+      min:
+        total.min +
+        (appliance.minPrice === null ? 0 : appliance.minPrice * appliance.quantity),
+      max:
+        total.max +
+        (appliance.maxPrice === null ? 0 : appliance.maxPrice * appliance.quantity),
+    }),
+    { min: 0, max: 0 },
+  );
+  const hasUnboundedHandlingPrice = selectedHandlingItems.some(
+    (appliance) =>
+      appliance.minPrice !== null && appliance.maxPrice === null,
+  );
+  const customQuoteItems = selectedHandlingItems.filter(
+    (appliance) => appliance.minPrice === null,
+  );
+  const selectedHandlingUnits = selectedHandlingItems.reduce(
+    (total, appliance) =>
+      total +
+      appliance.quantity *
+        (appliance.id === "washer-dryer-pair" ? 2 : 1),
+    0,
+  );
+  const movingBaseSubtotal = selectedRate * estimatedHours + selectedTruck.price;
+  const estimatedSubtotalMin = movingBaseSubtotal + handlingSubtotal.min;
+  const estimatedSubtotalMax = movingBaseSubtotal + handlingSubtotal.max;
+
+  function updateHandlingQuantity(id: string, value: string) {
+    const quantity = Math.max(0, Math.floor(Number(value) || 0));
+    setHandlingQuantities((current) => ({ ...current, [id]: quantity }));
+  }
+
+  function formatPriceRange(min: number, max: number) {
+    return min === max
+      ? currency.format(min)
+      : `${currency.format(min)}–${currency.format(max)}`;
+  }
+
+  function formatEstimatedPrice(min: number, max: number, isOpenEnded: boolean) {
+    return isOpenEnded
+      ? `From ${currency.format(min)}`
+      : formatPriceRange(min, max);
+  }
+
+  function handlingPriceSummary(item: HandlingOption, quantity: number) {
+    if (item.minPrice === null) {
+      return "custom quote required";
+    }
+
+    if (item.maxPrice === null) {
+      return `from ${currency.format(item.minPrice * quantity)}`;
+    }
+
+    return formatPriceRange(
+      item.minPrice * quantity,
+      item.maxPrice * quantity,
+    );
+  }
 
   function choosePackage(name: string) {
     setSelectedPackage(name);
+    document.getElementById("quote")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  }
+
+  function requestSpecialtyQuote() {
+    const quoteTemplate = [
+      "Item type and quantity:",
+      "Make/model:",
+      "Weight or estimated weight:",
+      "Dimensions:",
+      "Pickup location:",
+      "Delivery location:",
+      "Stairs at pickup (number of flights):",
+      "Stairs at delivery (number of flights):",
+      "Elevator availability at each address:",
+      "Narrow passages or tight turns:",
+      "Disassembly requirements:",
+      "Preferred moving date:",
+    ].join("\n");
+
+    setContact((current) => {
+      const existingDetails = current.details.trim();
+      const details = existingDetails.endsWith(quoteTemplate)
+        ? existingDetails
+        : [existingDetails, quoteTemplate].filter(Boolean).join("\n\n");
+
+      return { ...current, details };
+    });
     document.getElementById("quote")?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "auto"
@@ -126,9 +576,25 @@ export function MovingServicePage() {
     setIsSending(true);
 
     const packageDetails = selectedCrew
-      ? `Selected crew: ${selectedCrew.name}; ${moverCount} movers at ${selectedRate}/hour.`
+      ? `Selected crew: ${selectedCrew.name}; ${moverCount} movers at ${currency.format(selectedRate)}/hour. Estimated duration: ${estimatedHours} hours. Selected truck: ${selectedTruck.size} (${currency.format(selectedTruck.price)}).`
       : "No crew package selected yet.";
-    const message = [packageDetails, contact.details.trim()]
+    const handlingDetails =
+      selectedHandlingItems.length > 0
+        ? [
+            "Selected additional handling:",
+            ...selectedHandlingItems.map((item) => {
+              const itemPrice = handlingPriceSummary(
+                item,
+                item.quantity,
+              );
+              return `- ${item.quantity} × ${item.name}: ${itemPrice}`;
+            }),
+            `Selected additional-item estimate: ${formatEstimatedPrice(handlingSubtotal.min, handlingSubtotal.max, hasUnboundedHandlingPrice)}${customQuoteItems.length > 0 ? " plus custom-quoted items" : ""}.`,
+            `Estimated moving subtotal: ${formatEstimatedPrice(estimatedSubtotalMin, estimatedSubtotalMax, hasUnboundedHandlingPrice)} before applicable tax, assessed access charges and any custom-quoted items.`,
+            "Handling surcharges are per item and cover pickup and delivery combined; bundle pricing replaces individual fees. Fees for the same handling requirement are not stacked. Final pricing and access requirements are confirmed in writing.",
+          ].join("\n")
+        : `Estimated moving subtotal: ${currency.format(movingBaseSubtotal)} before applicable tax and assessed add-ons.`;
+    const message = [packageDetails, handlingDetails, contact.details.trim()]
       .filter(Boolean)
       .join("\n\n");
 
@@ -175,15 +641,11 @@ export function MovingServicePage() {
       <header className={styles.header}>
         <Link className={styles.brand} href="/" aria-label="Eco-Home Services home">
           <Image
-            src="/img/Logo-Green.png"
+            src="/img/Logo-Reference.png"
             alt="Eco-Home Services"
-            width={64}
-            height={64}
+            width={160}
+            height={66}
           />
-          <span>
-            <strong>ECO-HOME</strong>
-            <small>SERVICES</small>
-          </span>
         </Link>
         <nav className={styles.navigation} aria-label="Main navigation">
           <Link href="/#services">All Services</Link>
@@ -275,7 +737,7 @@ export function MovingServicePage() {
                   {crew.rates.map((rate, index) => (
                     <div key={rate}>
                       <span>{index + 2} movers</span>
-                      <strong>{rate}/hr</strong>
+                      <strong>{currency.format(rate)}/hr</strong>
                     </div>
                   ))}
                 </div>
@@ -289,10 +751,210 @@ export function MovingServicePage() {
               </article>
             ))}
           </div>
+          <div className={styles.estimateCalculator}>
+            <div className={styles.calculatorIntro}>
+              <p className={styles.eyebrowDark}>Moving estimate calculator</p>
+              <h3>Plan your crew, truck and hours.</h3>
+              <p>
+                A planning estimate using the selected hourly crew rate and
+                truck charge. Your written quote confirms the final scope.
+              </p>
+            </div>
+            <div className={styles.calculatorControls}>
+              <label>
+                Crew package
+                <select
+                  value={selectedPackage}
+                  onChange={(event) => setSelectedPackage(event.target.value)}
+                >
+                  {crewPackages.map((crew) => (
+                    <option key={crew.name} value={crew.name}>
+                      {crew.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Movers
+                <select
+                  value={moverCount}
+                  onChange={(event) => setMoverCount(event.target.value)}
+                >
+                  <option value="2">2 movers</option>
+                  <option value="3">3 movers</option>
+                  <option value="4">4 movers</option>
+                </select>
+              </label>
+              <label>
+                Estimated hours (3-hour minimum)
+                <input
+                  type="number"
+                  min="3"
+                  step="1"
+                  value={movingHours}
+                  onChange={(event) => setMovingHours(event.target.value)}
+                />
+              </label>
+              <label>
+                Truck
+                <select
+                  value={truckSize}
+                  onChange={(event) => setTruckSize(event.target.value)}
+                >
+                  {truckOptions.map((truck) => (
+                    <option key={truck.size} value={truck.size}>
+                      {truck.size} truck · {currency.format(truck.price)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className={styles.calculatorResult} aria-live="polite">
+                <span>Estimated moving subtotal (CAD)</span>
+                <strong>
+                  {formatEstimatedPrice(
+                    estimatedSubtotalMin,
+                    estimatedSubtotalMax,
+                    hasUnboundedHandlingPrice,
+                  )}
+                </strong>
+                <p>
+                  {currency.format(selectedRate)} × {estimatedHours} hours +{" "}
+                  {currency.format(selectedTruck.price)} truck
+                  {selectedHandlingUnits > 0
+                    ? ` + handling for ${selectedHandlingUnits} item${selectedHandlingUnits === 1 ? "" : "s"}`
+                    : ""}
+                  . Before tax, assessed access charges
+                  {customQuoteItems.length > 0
+                    ? " and custom-quoted items."
+                    : "."}
+                </p>
+                {selectedHandlingItems.length > 0 ? (
+                  <p>
+                    Additional-item handling:{" "}
+                    {formatEstimatedPrice(
+                      handlingSubtotal.min,
+                      handlingSubtotal.max,
+                      hasUnboundedHandlingPrice,
+                    )}
+                    {customQuoteItems.length > 0
+                      ? " plus custom quote."
+                      : ""}
+                  </p>
+                ) : null}
+              </div>
+              <p className={styles.truckPriceNote}>
+                Truck charges: 15 ft — $150 · 20 ft — $200 · 26 ft — $250.
+              </p>
+            </div>
+          </div>
           <p className={styles.packageNote}>
-            Hourly rates shown before the truck fee, applicable add-ons and HST.
+            All prices are in Canadian dollars, before applicable tax. Hourly
+            rates are shown before the selected truck charge and applicable
+            add-ons.
             Your written quote confirms the crew, truck, scope and final pricing.
           </p>
+        </section>
+
+        <section
+          className={styles.specialtyPricing}
+          id="specialty-pricing"
+          aria-labelledby="specialty-heading"
+        >
+          <div className={styles.specialtyHeading}>
+            <p className={styles.eyebrowDark}>Appliance &amp; item handling</p>
+            <h2 id="specialty-heading">
+              Clear pricing for items that need extra handling.
+            </h2>
+            <p>
+              All prices are in Canadian dollars, before applicable tax.
+              Handling surcharges are per item unless a bundle price is stated.
+            </p>
+          </div>
+          <div className={styles.pricingPrinciples}>
+            <h3>How pricing works</h3>
+            <ul>
+              {pricingPrinciples.map((principle) => (
+                <li key={principle}>{principle}</li>
+              ))}
+            </ul>
+          </div>
+          <div className={styles.pricingAccordion}>
+            {specialtyPricing.map((category) => (
+              <details key={category.title} className={styles.pricingCategory}>
+                <summary>
+                  <span>{category.title}</span>
+                  <span className={styles.accordionIcon} aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <div className={styles.pricingContent}>
+                  <dl className={styles.pricingRows}>
+                    {category.items.map(([item, price]) => (
+                      <div key={item} className={styles.pricingRow}>
+                        <dt>{item}</dt>
+                        <dd>{price}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {category.note ? (
+                    <p className={styles.pricingNote}>{category.note}</p>
+                  ) : null}
+                </div>
+              </details>
+            ))}
+            <details className={styles.pricingCategory}>
+              <summary>
+                <span>Stairs &amp; Special Access</span>
+                <span className={styles.accordionIcon} aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <div className={styles.pricingContent}>
+                <ul className={styles.accessPricingList}>
+                  <li>
+                    Standard appliance on a straight staircase: additional
+                    $40–$60 per item, per flight.
+                  </li>
+                  <li>
+                    Two appliances using the same staircase: $75–$100 per
+                    flight for the pair, replacing individual stair fees.
+                  </li>
+                  <li>Count flights at both pickup and delivery.</li>
+                  <li>
+                    Pianos, heavy safes, stone furniture, narrow staircases and
+                    difficult turns require an assessed quote.
+                  </li>
+                  <li>
+                    Extra movers, door removal, disassembly, hoisting or
+                    specialist equipment must be disclosed and priced before
+                    booking.
+                  </li>
+                </ul>
+                <p className={styles.pricingNote}>
+                  A surcharge does not guarantee that an item can be moved.
+                  Feasibility is confirmed after assessment.
+                </p>
+              </div>
+            </details>
+          </div>
+          <div className={styles.preparationCard}>
+            <div>
+              <p className={styles.eyebrowDark}>Before moving day</p>
+              <h3>Preparation checklist</h3>
+            </div>
+            <ul>
+              {preparationChecklist.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <button
+            className={`${styles.button} ${styles.specialtyQuoteButton}`}
+            type="button"
+            onClick={requestSpecialtyQuote}
+          >
+            Get an Appliance or Heavy-Item Quote
+          </button>
         </section>
 
         <section className={styles.included} id="included">
@@ -437,19 +1099,140 @@ export function MovingServicePage() {
             {selectedCrew && selectedRate ? (
               <p className={styles.rateSummary}>
                 {moverCount} movers with {selectedCrew.name}:{" "}
-                <strong>{selectedRate}/hour</strong>
+                <strong>{currency.format(selectedRate)}/hour</strong>
+                <br />
+                {estimatedHours} hours with a {selectedTruck.size} truck (
+                {currency.format(selectedTruck.price)}).
               </p>
             ) : null}
+            <details className={styles.handlingDropdown}>
+              <summary>
+                <span>
+                  Additional items &amp; handling
+                  <small>
+                    Choose multiple items and quantities; prices and short
+                    descriptions are shown below.
+                  </small>
+                </span>
+                <span className={styles.handlingDropdownIcon} aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <div className={styles.handlingDropdownContent}>
+                {handlingCategories.map((category) => (
+                  <section
+                    className={styles.handlingCategory}
+                    key={category.title}
+                    aria-labelledby={`handling-${category.title
+                      .toLowerCase()
+                      .replace(/[^a-z0-9]+/g, "-")}`}
+                  >
+                    <h4
+                      id={`handling-${category.title
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]+/g, "-")}`}
+                    >
+                      {category.title}
+                    </h4>
+                    <p>{category.note}</p>
+                    <div className={styles.applianceOptions}>
+                      {handlingOptions
+                        .filter((item) => item.category === category.title)
+                        .map((item) => (
+                          <div
+                            className={styles.applianceOption}
+                            key={item.id}
+                          >
+                            <label htmlFor={`handling-${item.id}`}>
+                              <span>{item.name}</span>
+                              <small>{item.priceLabel}</small>
+                              <small className={styles.applianceNote}>
+                                {item.note ??
+                                  (item.minPrice === null
+                                    ? "Requires assessment; availability and price must be confirmed."
+                                    : "Handling surcharge per item; pickup and delivery combined.")}
+                              </small>
+                            </label>
+                            <input
+                              id={`handling-${item.id}`}
+                              type="number"
+                              min="0"
+                              step="1"
+                              inputMode="numeric"
+                              value={handlingQuantities[item.id] ?? 0}
+                              onChange={(event) =>
+                                updateHandlingQuantity(
+                                  item.id,
+                                  event.target.value,
+                                )
+                              }
+                              aria-label={`${item.name} quantity`}
+                            />
+                          </div>
+                        ))}
+                    </div>
+                  </section>
+                ))}
+                <section className={styles.handlingAccess}>
+                  <h4>Stairs &amp; Special Access</h4>
+                  <p>
+                    Straight-stair appliance access: $40–$60 per item, per
+                    flight; two appliances on the same staircase: $75–$100
+                    per flight for the pair, replacing individual stair fees.
+                    Count flights at pickup and delivery. Difficult stairs,
+                    turns, heavy or specialty items require an assessed quote.
+                    Extra movers, door removal, disassembly, hoisting or
+                    specialist equipment must be disclosed and priced before
+                    booking. A surcharge does not guarantee an item can be
+                    moved.
+                  </p>
+                </section>
+                {selectedHandlingItems.length > 0 ? (
+                  <p className={styles.applianceSelectionSummary} aria-live="polite">
+                    {selectedHandlingUnits} additional item
+                    {selectedHandlingUnits === 1 ? "" : "s"} selected. Estimated
+                    handling:{" "}
+                    <strong>
+                      {formatEstimatedPrice(
+                        handlingSubtotal.min,
+                        handlingSubtotal.max,
+                        hasUnboundedHandlingPrice,
+                      )}
+                    </strong>
+                    {customQuoteItems.length > 0
+                      ? "; custom-quote items require assessment."
+                      : "."}
+                  </p>
+                ) : null}
+                <p className={styles.applianceSelectorNote}>
+                  Handling surcharges are per item and cover pickup and
+                  delivery combined. Bundle pricing replaces individual fees.
+                  Do not stack appliance, oversized-item and weight fees for
+                  the same handling requirement. Regular hourly moving labour
+                  and truck/travel charges apply separately. Final fees are
+                  confirmed in writing before booking.
+                </p>
+              </div>
+            </details>
             <label>
               Move details, timing or special items
               <textarea
                 rows={4}
+                placeholder="Include item type and quantity, make/model, weight, dimensions, both locations, stairs and elevator access, tight turns, disassembly needs, preferred date and any other details."
                 value={contact.details}
                 onChange={(event) =>
                   setContact({ ...contact, details: event.target.value })
                 }
               />
             </label>
+            <p className={styles.uploadNote}>
+              This form does not support file uploads. You can email photos of
+              the items and access areas to{" "}
+              <a href="mailto:info@ecohomeservices.ca">
+                info@ecohomeservices.ca
+              </a>{" "}
+              after submitting your request.
+            </p>
             <button
               className={styles.button}
               type="submit"
@@ -475,15 +1258,11 @@ export function MovingServicePage() {
       <footer className={styles.footer}>
         <Link className={styles.brand} href="/" aria-label="Eco-Home Services home">
           <Image
-            src="/img/Logo-Green.png"
+            src="/img/Logo-Reference.png"
             alt=""
-            width={48}
-            height={48}
+            width={140}
+            height={58}
           />
-          <span>
-            <strong>ECO-HOME</strong>
-            <small>SERVICES</small>
-          </span>
         </Link>
         <p>Moving · Fencing · Interlock · Painting · Sod · Property Services</p>
         <p>Ottawa, Gatineau and surrounding communities</p>

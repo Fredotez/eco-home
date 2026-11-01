@@ -267,15 +267,11 @@ export function InterlockServicePage() {
           aria-label="Eco-Home Services home"
         >
           <Image
-            src="/img/Logo-Green.png"
+            src="/img/Logo-Reference.png"
             alt="Eco-Home Services"
-            width={64}
-            height={64}
+            width={160}
+            height={66}
           />
-          <span>
-            <strong>ECO-HOME</strong>
-            <small>SERVICES</small>
-          </span>
         </Link>
         <nav className={pageStyles.navigation} aria-label="Main navigation">
           <Link href="/#services">All Services</Link>
@@ -629,11 +625,12 @@ export function InterlockServicePage() {
 
       <footer className={pageStyles.footer}>
         <Link className={pageStyles.brand} href="/" aria-label="Eco-Home Services home">
-          <Image src="/img/Logo-Green.png" alt="" width={48} height={48} />
-          <span>
-            <strong>ECO-HOME</strong>
-            <small>SERVICES</small>
-          </span>
+          <Image
+            src="/img/Logo-Reference.png"
+            alt=""
+            width={140}
+            height={58}
+          />
         </Link>
         <p>Moving · Fencing · Interlock · Painting · Sod · Property Services</p>
         <p>Ottawa, Gatineau and surrounding communities</p>

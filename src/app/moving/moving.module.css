@@ -65,8 +65,8 @@
 }
 
 .brand img {
-  width: 52px;
-  height: 52px;
+  width: 160px;
+  height: 66px;
   object-fit: contain;
 }
 
@@ -422,6 +422,288 @@
   line-height: 1.6;
 }
 
+.estimateCalculator {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  gap: 36px;
+  margin-top: 34px;
+  padding: clamp(24px, 4vw, 38px);
+  border: 1px solid #d5e4d4;
+  border-radius: 22px;
+  background: #edf5e9;
+}
+
+.calculatorIntro h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(25px, 3vw, 34px);
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+
+.calculatorIntro > p:last-child {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.calculatorControls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 14px;
+}
+
+.calculatorControls label {
+  display: grid;
+  gap: 7px;
+  color: #40584e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.calculatorControls input,
+.calculatorControls select {
+  width: 100%;
+  min-height: 46px;
+  box-sizing: border-box;
+  border: 1px solid #cedbd2;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.calculatorControls input:focus,
+.calculatorControls select:focus {
+  border-color: var(--green);
+  outline: 3px solid rgba(47, 158, 68, .14);
+}
+
+.calculatorResult {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 4px;
+  padding: 17px 20px;
+  border-radius: 14px;
+  background: var(--navy);
+  color: #e2eee5;
+}
+
+.calculatorResult > span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.calculatorResult strong {
+  color: #fff;
+  font-size: 30px;
+  letter-spacing: -.04em;
+  line-height: 1.2;
+}
+
+.calculatorResult p {
+  margin: 0;
+  color: #d2e0d7;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.truckPriceNote {
+  grid-column: 1 / -1;
+  margin: -3px 0 0;
+  color: #52665b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.specialtyPricing {
+  width: min(calc(100% - 48px), 1200px);
+  margin: 0 auto;
+  padding: 78px 0 88px;
+  scroll-margin-top: 24px;
+}
+
+.specialtyHeading {
+  max-width: 780px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.specialtyHeading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(34px, 4vw, 52px);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.specialtyHeading > p:last-child {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.pricingPrinciples {
+  margin-bottom: 22px;
+  padding: 26px 30px;
+  border: 1px solid #dce5de;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(18, 63, 49, .05);
+}
+
+.pricingPrinciples h3,
+.preparationCard h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 22px;
+  letter-spacing: -.03em;
+}
+
+.pricingPrinciples ul,
+.accessPricingList,
+.preparationCard ul {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: #496156;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pricingPrinciples ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 30px;
+}
+
+.pricingAccordion {
+  display: grid;
+  gap: 12px;
+}
+
+.pricingCategory {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(18, 63, 49, .04);
+}
+
+.pricingCategory summary {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 22px;
+  color: var(--navy);
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 800;
+  list-style: none;
+}
+
+.pricingCategory summary::-webkit-details-marker {
+  display: none;
+}
+
+.pricingCategory summary:focus-visible {
+  outline: 3px solid rgba(47, 158, 68, .55);
+  outline-offset: -4px;
+}
+
+.accordionIcon {
+  display: inline-grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf7e9;
+  color: #278a3a;
+  font-size: 21px;
+  font-weight: 500;
+  transition: transform .2s ease;
+}
+
+.pricingCategory[open] .accordionIcon {
+  transform: rotate(45deg);
+}
+
+.pricingContent {
+  padding: 0 22px 21px;
+}
+
+.pricingRows {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.pricingRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, .5fr);
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.pricingRow dt {
+  color: #40584e;
+}
+
+.pricingRow dd {
+  margin: 0;
+  color: var(--navy);
+  font-weight: 800;
+  text-align: right;
+}
+
+.pricingNote {
+  margin: 16px 0 0;
+  border-left: 3px solid #78bd68;
+  padding: 3px 0 3px 13px;
+  color: #52665b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.accessPricingList {
+  margin-top: 0;
+}
+
+.preparationCard {
+  display: grid;
+  grid-template-columns: minmax(180px, .65fr) minmax(0, 1.35fr);
+  gap: 30px;
+  margin-top: 28px;
+  padding: 28px 30px;
+  border-radius: 18px;
+  background: #edf5e9;
+}
+
+.preparationCard ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.specialtyQuoteButton {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 26px auto 0;
+  cursor: pointer;
+  font: inherit;
+}
+
 .included {
   display: grid;
   grid-template-columns: .8fr 1.2fr;
@@ -650,6 +932,161 @@
   font-weight: 700;
 }
 
+.handlingDropdown {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #dce5de;
+  border-radius: 14px;
+  background: #fbfcfa;
+}
+
+.handlingDropdown > summary {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.handlingDropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.handlingDropdown > summary:focus-visible {
+  border-radius: 14px;
+  outline: 3px solid rgba(47, 158, 68, .5);
+  outline-offset: -3px;
+}
+
+.handlingDropdown > summary > span:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.handlingDropdown > summary small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.handlingDropdownIcon {
+  display: inline-grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf7e9;
+  color: #278a3a;
+  font-size: 21px;
+  font-weight: 500;
+  transition: transform .2s ease;
+}
+
+.handlingDropdown[open] .handlingDropdownIcon {
+  transform: rotate(45deg);
+}
+
+.handlingDropdownContent {
+  padding: 0 18px 18px;
+}
+
+.handlingCategory {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.handlingCategory h4,
+.handlingAccess h4 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.handlingCategory > p,
+.handlingAccess > p {
+  margin: 5px 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.applianceOptions {
+  display: grid;
+}
+
+.applianceOption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 78px;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.quoteForm .applianceOption label {
+  display: grid;
+  gap: 3px;
+  color: #40584e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.applianceOption label small {
+  color: #278a3a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.applianceOption label .applianceNote {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.quoteForm .applianceOption input {
+  min-height: 42px;
+  padding: 8px;
+  text-align: center;
+}
+
+.quoteForm .handlingDropdownContent .applianceSelectionSummary {
+  margin: 14px 0 0;
+  border-radius: 9px;
+  background: #eff7eb;
+  padding: 11px 12px;
+  color: #40584e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.applianceSelectionSummary strong {
+  color: var(--navy);
+}
+
+.quoteForm .handlingDropdownContent .applianceSelectorNote {
+  margin: 12px 0 0;
+  font-size: 11px;
+}
+
+.handlingAccess {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.handlingAccess > p {
+  margin-bottom: 0;
+}
+
 .quoteForm input,
 .quoteForm select,
 .quoteForm textarea {
@@ -668,6 +1105,19 @@
 .quoteForm textarea {
   min-height: 100px;
   resize: vertical;
+}
+
+.uploadNote {
+  margin: -7px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.uploadNote a {
+  color: var(--navy);
+  font-weight: 700;
+  text-underline-offset: 2px;
 }
 
 .quoteForm input:focus,
@@ -737,8 +1187,9 @@
 }
 
 .footer .brand img {
-  width: 42px;
-  height: 42px;
+  width: 140px;
+  height: 58px;
+  object-fit: contain;
 }
 
 .footer .brand strong {
@@ -757,6 +1208,11 @@
 
   .packageGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .estimateCalculator {
+    grid-template-columns: 1fr;
+    gap: 22px;
   }
 
   .packageDescription {
@@ -792,8 +1248,8 @@
   }
 
   .brand img {
-    width: 44px;
-    height: 44px;
+    width: 150px;
+    height: 62px;
   }
 
   .brand strong {
@@ -871,6 +1327,50 @@
 
   .packageDescription {
     min-height: 0;
+  }
+
+  .calculatorControls {
+    grid-template-columns: 1fr;
+  }
+
+  .specialtyPricing {
+    width: calc(100% - 36px);
+    padding: 56px 0;
+  }
+
+  .pricingPrinciples {
+    padding: 22px 20px;
+  }
+
+  .pricingPrinciples ul {
+    grid-template-columns: 1fr;
+  }
+
+  .pricingCategory summary {
+    padding: 15px 16px;
+  }
+
+  .pricingContent {
+    padding: 0 16px 18px;
+  }
+
+  .pricingRow {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .pricingRow dd {
+    text-align: left;
+  }
+
+  .preparationCard {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 20px;
+  }
+
+  .specialtyQuoteButton {
+    width: 100%;
   }
 
   .included {

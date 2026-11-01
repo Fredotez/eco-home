@@ -118,6 +118,7 @@
 .serviceBody span { color: #689b34; font-size: 12px; font-weight: 800; white-space: nowrap; }
 .serviceBody p { min-height: 66px; margin: 16px 0 22px; color: #66776d; font-size: 14px; line-height: 1.55; }
 .serviceBody a { font-size: 14px; }
+.serviceBody .movingPricingLink { display: inline-block; margin: 0 0 12px; color: #536b5d; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 
 .contactSection { padding: 0 0 110px; }
 .contactFormCard { padding: 58px 70px; border-radius: 16px; background: #edf4e9; }
@@ -185,7 +186,7 @@
   box-shadow: 0 6px 24px rgba(18, 63, 49, .04);
 }
 .siteHeader .brandLink { gap: 0; }
-.brandLogo { width: 150px; height: 58px; object-fit: contain; }
+.brandLogo { width: 160px; height: 66px; object-fit: contain; }
 .siteHeader > .primaryCta { flex: 0 0 auto; min-height: 44px; padding: 12px 18px; font-size: 12px; white-space: nowrap; }
 .utilityBar div { display: flex; flex-wrap: wrap; gap: 20px; }
 .navigation { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 22px); color: #27473d; font-size: 13px; font-weight: 700; white-space: nowrap; }
@@ -369,7 +370,7 @@
 
 @media (max-width: 1150px) and (min-width: 901px) {
   .siteHeader { gap: 16px; padding-right: 20px; padding-left: 20px; }
-  .brandLogo { width: 125px; }
+  .brandLogo { width: 145px; height: 60px; }
   .navigation { gap: 12px; font-size: 12px; }
   .siteHeader > .primaryCta { padding: 11px 14px; font-size: 11px; }
 }
@@ -378,7 +379,7 @@
   .utilityBar { display: grid; gap: 5px; padding: 9px 16px; font-size: 11px; }
   .utilityBar div { display: flex; flex-wrap: wrap; gap: 14px; }
   .siteHeader { min-height: 72px; padding: 10px 16px; }
-  .brandLogo { width: 145px; height: 42px; }
+  .brandLogo { width: 150px; height: 62px; }
   .siteHeader > .primaryCta { display: none; }
   .mobileToggle { display: inline-flex; }
   .navigation { position: absolute; top: 100%; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 8px 16px 16px; border-top: 1px solid #e7eee8; background: #fff; box-shadow: 0 20px 35px rgba(18,63,49,.12); }

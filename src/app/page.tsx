@@ -174,9 +174,19 @@ export default function Home() {
                   </div>
                   <p>{service.description}</p>
                   {service.href ? (
-                    <Link href={service.href}>
-                      Learn more <span>→</span>
-                    </Link>
+                    <>
+                      {service.title === "Moving & Transition Support" ? (
+                        <Link
+                          className={styles.movingPricingLink}
+                          href="/moving#specialty-pricing"
+                        >
+                          Appliance, specialty-item &amp; truck pricing
+                        </Link>
+                      ) : null}
+                      <Link href={service.href}>
+                        Learn more <span>→</span>
+                      </Link>
+                    </>
                   ) : (
                     <a
                       href="#contact"
