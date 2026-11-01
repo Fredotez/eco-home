@@ -260,6 +260,207 @@
   line-height: 1.8;
 }
 
+.logisticsSection {
+  width: min(calc(100% - 48px), 1200px);
+  margin: 0 auto;
+  padding: 48px 0 68px;
+  scroll-margin-top: 24px;
+}
+
+.logisticsHeading {
+  max-width: 760px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.logisticsHeading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(34px, 4vw, 52px);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.logisticsHeading > p:last-child {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.logisticsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+
+.logisticsCard {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(18, 63, 49, .06);
+  scroll-margin-top: 24px;
+}
+
+.logisticsImage {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.logisticsCardBody {
+  padding: 26px;
+}
+
+.logisticsCardBody > .eyebrowDark {
+  margin-bottom: 8px;
+}
+
+.logisticsCardBody h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 27px;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.logisticsCardBody > p:not(.eyebrowDark) {
+  margin: 14px 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.logisticsDetails {
+  overflow: hidden;
+  margin-top: 11px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.logisticsDetails summary {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  color: var(--navy);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+  list-style: none;
+}
+
+.logisticsDetails summary::-webkit-details-marker {
+  display: none;
+}
+
+.logisticsPriceList {
+  display: grid;
+  padding: 0 16px 8px;
+}
+
+.logisticsPriceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  color: #40584e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.logisticsPriceRow strong {
+  color: var(--navy);
+  text-align: right;
+}
+
+.logisticsPriceRow button,
+.junkPackage button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  border: 0;
+  background: transparent;
+  color: #278a3a;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.logisticsPriceRow button:hover,
+.junkPackage button:hover {
+  color: var(--navy);
+}
+
+.logisticsInclusions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 16px;
+  margin: 0;
+  padding: 0 18px 18px 34px;
+  color: #40584e;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.junkPackageGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.junkPackage {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fbf7;
+}
+
+.junkPackage h4 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.junkPackage > strong {
+  color: #278a3a;
+  font-size: 15px;
+}
+
+.junkPackage p {
+  flex: 1;
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.junkPackage button {
+  padding: 0;
+  font-size: 11px;
+}
+
+.logisticsCardBody > .logisticsNote {
+  margin: 16px 0 0;
+  border-left: 3px solid #78bd68;
+  padding: 2px 0 2px 12px;
+  font-size: 12px;
+}
+
 .basePrice {
   padding: 30px;
   border-radius: 20px;
@@ -1206,6 +1407,10 @@
     font-size: 12px;
   }
 
+  .logisticsGrid {
+    grid-template-columns: 1fr;
+  }
+
   .packageGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1294,6 +1499,7 @@
   }
 
   .summary,
+  .logisticsSection,
   .packages,
   .included,
   .process,
@@ -1306,6 +1512,22 @@
     grid-template-columns: 1fr;
     gap: 26px;
     padding: 60px 0 48px;
+  }
+
+  .logisticsSection {
+    padding: 38px 0 48px;
+  }
+
+  .logisticsCardBody {
+    padding: 22px 18px;
+  }
+
+  .logisticsInclusions {
+    grid-template-columns: 1fr;
+  }
+
+  .junkPackageGrid {
+    grid-template-columns: 1fr;
   }
 
   .basePrice {

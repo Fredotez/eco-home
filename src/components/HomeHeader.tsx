@@ -13,11 +13,11 @@ const serviceLinks = [
   { label: "Sod Installation", href: "/#service-outdoor-yard-services" },
   { label: "Driveway Sealing", href: "/#service-home-improvement-projects" },
   { label: "Cleaning", href: "/#services" },
-  { label: "Junk Removal", href: "/#service-junk-removal-property-clearing" },
+  { label: "Junk Removal", href: "/moving#junk-removal" },
   { label: "Landscaping", href: "/#service-outdoor-yard-services" },
   {
     label: "Delivery",
-    href: "/#service-item-delivery-commercial-logistics",
+    href: "/moving#delivery",
   },
   { label: "Repairs & Handyman", href: "/#service-repairs-handyman-work" },
   { label: "Seasonal Services", href: "/#service-seasonal-maintenance" },

@@ -61,20 +61,22 @@ export const services: ServiceItem[] = [
         priceEstimate: "From $149",
         image: "/img/Junk.jpeg",
         alt: "Junk removal and property clearing",
+        href: "/moving#junk-removal",
     },
     {
         title: "Item Delivery & Commercial Logistics",
         description:
             "Pickup, transportation, and delivery for residential and commercial items throughout Ottawa and surrounding areas.",
         offerings: [
-            "Single item delivery from $149",
+            "Single item delivery from $150",
             "Small commercial delivery from $249",
             "Large commercial delivery from $599",
             "White-glove, room-of-choice, and after-hours delivery options",
         ],
-        priceEstimate: "From $149",
+        priceEstimate: "From $150",
         image: "/img/Delivery.jpg",
         alt: "Item delivery and commercial logistics",
+        href: "/moving#delivery",
     },
     {
         title: "Premium Painting Services",

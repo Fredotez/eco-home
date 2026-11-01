@@ -51,6 +51,55 @@ const truckOptions = [
   { size: "26 ft", price: 250 },
 ];
 
+const quoteServices = [
+  "Moving",
+  "Item delivery & logistics",
+  "Junk removal & property clearing",
+  "Combined moving, delivery & junk removal",
+] as const;
+
+const deliveryOptions = [
+  { name: "Chair, small desk or single flat-pack item", price: "From $150" },
+  { name: "Mattress or box spring", price: "From $150" },
+  { name: "Sofa or loveseat", price: "From $175" },
+  { name: "Dresser or standard cabinet", price: "From $175" },
+  {
+    name: "Washer, dryer, stove or standard refrigerator",
+    price: "From $200 per appliance",
+  },
+  { name: "Dining table and up to four chairs", price: "From $225" },
+  { name: "Sectional sofa (up to three sections)", price: "From $250" },
+  { name: "Treadmill or elliptical", price: "From $275" },
+  { name: "Two to three standard furniture items", price: "From $250" },
+];
+
+const deliveryInclusions = [
+  "Furniture and household-item delivery",
+  "Retail and marketplace pickups",
+  "Commercial item transport",
+  "Loading and unloading",
+  "Placement at destination",
+  "Multi-stop delivery options",
+];
+
+const junkRemovalPackages = [
+  {
+    name: "Single item removal",
+    price: "From $149",
+    description: "Pickup and responsible disposal of an eligible item.",
+  },
+  {
+    name: "Essential clear-out",
+    price: "From $229",
+    description: "A practical option for a small group of unwanted items.",
+  },
+  {
+    name: "Half-truck clear-out",
+    price: "From $549",
+    description: "More room for furniture, household contents and debris.",
+  },
+];
+
 type HandlingOption = {
   id: string;
   category: string;
@@ -388,6 +437,8 @@ const includedServices = [
   "Assembly and disassembly",
   "Loading, unloading and placement",
   "Packing and unpacking options",
+  "Residential and commercial item delivery",
+  "Junk removal and property clear-outs",
 ];
 
 const movingSteps = [
@@ -426,6 +477,11 @@ const movingQuestions = [
     answer:
       "Tell us about specialty items so we can assess the request, crew capability and suitable equipment before confirming whether it can be accommodated.",
   },
+  {
+    question: "Can I combine moving, delivery and junk removal?",
+    answer:
+      "Yes. Tell us which services you need, the items involved and the property access at each location. We will confirm availability and provide a written quote for the combined scope.",
+  },
 ];
 
 const currency = new Intl.NumberFormat("en-CA", {
@@ -438,6 +494,9 @@ export function MovingServicePage() {
   const [selectedPackage, setSelectedPackage] = useState<string>(
     crewPackages[0].name,
   );
+  const [selectedService, setSelectedService] =
+    useState<(typeof quoteServices)[number]>(quoteServices[0]);
+  const [selectedQuoteOption, setSelectedQuoteOption] = useState("");
   const [moverCount, setMoverCount] = useState("2");
   const [truckSize, setTruckSize] = useState(truckOptions[0].size);
   const [movingHours, setMovingHours] = useState("3");
@@ -464,6 +523,9 @@ export function MovingServicePage() {
     crewPackages[0].rates[0];
   const selectedTruck =
     truckOptions.find((truck) => truck.size === truckSize) ?? truckOptions[0];
+  const isMovingQuote =
+    selectedService === quoteServices[0] ||
+    selectedService === quoteServices[3];
   const estimatedHours = Math.max(3, Number(movingHours) || 3);
   const selectedHandlingItems = handlingOptions.flatMap((item) => {
     const quantity = handlingQuantities[item.id] ?? 0;
@@ -532,6 +594,21 @@ export function MovingServicePage() {
 
   function choosePackage(name: string) {
     setSelectedPackage(name);
+    setSelectedService(quoteServices[0]);
+    setSelectedQuoteOption("");
+    document.getElementById("quote")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  }
+
+  function chooseQuoteOption(
+    service: (typeof quoteServices)[number],
+    option: string,
+  ) {
+    setSelectedService(service);
+    setSelectedQuoteOption(option);
     document.getElementById("quote")?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "auto"
@@ -540,6 +617,8 @@ export function MovingServicePage() {
   }
 
   function requestSpecialtyQuote() {
+    setSelectedService(quoteServices[0]);
+    setSelectedQuoteOption("");
     const quoteTemplate = [
       "Item type and quantity:",
       "Make/model:",
@@ -575,11 +654,14 @@ export function MovingServicePage() {
     setError(null);
     setIsSending(true);
 
-    const packageDetails = selectedCrew
-      ? `Selected crew: ${selectedCrew.name}; ${moverCount} movers at ${currency.format(selectedRate)}/hour. Estimated duration: ${estimatedHours} hours. Selected truck: ${selectedTruck.size} (${currency.format(selectedTruck.price)}).`
-      : "No crew package selected yet.";
-    const handlingDetails =
-      selectedHandlingItems.length > 0
+    const packageDetails = isMovingQuote
+      ? selectedCrew
+        ? `Selected crew: ${selectedCrew.name}; ${moverCount} movers at ${currency.format(selectedRate)}/hour. Estimated duration: ${estimatedHours} hours. Selected truck: ${selectedTruck.size} (${currency.format(selectedTruck.price)}).`
+        : "No crew package selected yet."
+      : "";
+    const handlingDetails = !isMovingQuote
+      ? ""
+      : selectedHandlingItems.length > 0
         ? [
             "Selected additional handling:",
             ...selectedHandlingItems.map((item) => {
@@ -594,7 +676,18 @@ export function MovingServicePage() {
             "Handling surcharges are per item and cover pickup and delivery combined; bundle pricing replaces individual fees. Fees for the same handling requirement are not stacked. Final pricing and access requirements are confirmed in writing.",
           ].join("\n")
         : `Estimated moving subtotal: ${currency.format(movingBaseSubtotal)} before applicable tax and assessed add-ons.`;
-    const message = [packageDetails, handlingDetails, contact.details.trim()]
+    const serviceDetails = [
+      `Requested service: ${selectedService}.`,
+      selectedQuoteOption ? `Selected option: ${selectedQuoteOption}.` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const message = [
+      serviceDetails,
+      packageDetails,
+      handlingDetails,
+      contact.details.trim(),
+    ]
       .filter(Boolean)
       .join("\n\n");
 
@@ -607,9 +700,10 @@ export function MovingServicePage() {
           lastName: contact.lastName,
           email: contact.email,
           phone: contact.phone,
-          service: selectedCrew
-            ? `Professional Moving Services - ${selectedCrew.name} (${moverCount} movers)`
-            : "Professional Moving Services",
+          service:
+            selectedService === quoteServices[0] && selectedCrew
+              ? `Professional Moving Services - ${selectedCrew.name} (${moverCount} movers)`
+              : selectedService,
           message,
         }),
       });
@@ -649,7 +743,8 @@ export function MovingServicePage() {
         </Link>
         <nav className={styles.navigation} aria-label="Main navigation">
           <Link href="/#services">All Services</Link>
-          <a href="#included">Moving Services</a>
+          <a href="#delivery">Delivery</a>
+          <a href="#junk-removal">Junk Removal</a>
           <a href="#quote">Get a Quote</a>
         </nav>
         <a className={styles.headerButton} href="tel:+13433140177">
@@ -670,13 +765,16 @@ export function MovingServicePage() {
           <div className={styles.heroShade} />
           <div className={styles.heroContent}>
             <p className={styles.eyebrow}>Maple Movers by Eco-Home Services</p>
-            <h1>Professional Moving Services</h1>
+            <h1>Moving, Delivery &amp; Junk Removal</h1>
             <p className={styles.heroTagline}>
-              A smoother move from the first box to the final setup.
+              A smoother move, with careful delivery and property clearing from one local team.
             </p>
             <div className={styles.heroActions}>
               <a className={styles.button} href="#quote">
                 Request a Quote
+              </a>
+              <a className={styles.buttonOutline} href="#delivery">
+                Explore Delivery &amp; Clearing
               </a>
               <a className={styles.buttonOutline} href="tel:+13433140177">
                 Call 343-314-0177
@@ -700,6 +798,115 @@ export function MovingServicePage() {
             <strong>$120/hour</strong>
             <p>Two movers · 3-hour minimum · truck fee additional</p>
           </aside>
+        </section>
+
+        <section className={styles.logisticsSection} aria-labelledby="logistics-heading">
+          <div className={styles.logisticsHeading}>
+            <p className={styles.eyebrowDark}>One team for the in-between</p>
+            <h2 id="logistics-heading">Move, deliver or clear your space.</h2>
+            <p>
+              Add a delivery or a responsible clear-out to your move, or book
+              either service on its own throughout Ottawa and surrounding areas.
+            </p>
+          </div>
+          <div className={styles.logisticsGrid}>
+            <article className={styles.logisticsCard} id="delivery">
+              <Image
+                src="/img/Delivery.jpg"
+                alt="Furniture and household items ready for delivery"
+                width={900}
+                height={600}
+                className={styles.logisticsImage}
+              />
+              <div className={styles.logisticsCardBody}>
+                <p className={styles.eyebrowDark}>Residential and commercial transport</p>
+                <h3>Item Delivery &amp; Logistics</h3>
+                <p>
+                  Careful pickup, transportation and delivery for furniture,
+                  household items, business goods and project materials. Local
+                  delivery starts at $150 with standard access, plus applicable tax.
+                </p>
+                <details className={styles.logisticsDetails} open>
+                  <summary>
+                    <span>Common local delivery prices</span>
+                    <span className={styles.accordionIcon} aria-hidden="true">+</span>
+                  </summary>
+                  <div className={styles.logisticsPriceList}>
+                    {deliveryOptions.map((option) => (
+                      <div className={styles.logisticsPriceRow} key={option.name}>
+                        <span>{option.name}</span>
+                        <strong>{option.price}</strong>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            chooseQuoteOption(
+                              quoteServices[1],
+                              `${option.name} (${option.price})`,
+                            )
+                          }
+                        >
+                          Add to my estimate
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </details>
+                <details className={styles.logisticsDetails}>
+                  <summary>
+                    <span>What we can include</span>
+                    <span className={styles.accordionIcon} aria-hidden="true">+</span>
+                  </summary>
+                  <ul className={styles.logisticsInclusions}>
+                    {deliveryInclusions.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </details>
+              </div>
+            </article>
+
+            <article className={styles.logisticsCard} id="junk-removal">
+              <Image
+                src="/img/Junk.jpeg"
+                alt="Unwanted household items collected for removal"
+                width={900}
+                height={600}
+                className={styles.logisticsImage}
+              />
+              <div className={styles.logisticsCardBody}>
+                <p className={styles.eyebrowDark}>Clear-outs and property transitions</p>
+                <h3>Junk Removal &amp; Property Clearing</h3>
+                <p>
+                  We handle loading, transport and responsible disposal for
+                  eligible unwanted items. Share photos and access details so
+                  we can confirm the right scope and final price.
+                </p>
+                <div className={styles.junkPackageGrid}>
+                  {junkRemovalPackages.map((option) => (
+                    <article className={styles.junkPackage} key={option.name}>
+                      <h4>{option.name}</h4>
+                      <strong>{option.price}</strong>
+                      <p>{option.description}</p>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          chooseQuoteOption(
+                            quoteServices[2],
+                            `${option.name} (${option.price})`,
+                          )
+                        }
+                      >
+                        Add to my estimate
+                      </button>
+                    </article>
+                  ))}
+                </div>
+                <p className={styles.logisticsNote}>
+                  Mattresses, tires, appliances and demolition material may
+                  require additional fees or assessment. Disposal and access
+                  costs are confirmed in your written quote.
+                </p>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section className={styles.packages} aria-labelledby="packages-heading">
@@ -1027,16 +1234,40 @@ export function MovingServicePage() {
           </div>
 
           <form className={styles.quoteForm} onSubmit={handleSubmit}>
-            <h3>Request your moving quote</h3>
-            {selectedCrew ? (
+            <h3>Request your {selectedService.toLowerCase()} quote</h3>
+            <label>
+              Service requested
+              <select
+                value={selectedService}
+                onChange={(event) => {
+                  const service = quoteServices.find(
+                    (option) => option === event.target.value,
+                  );
+                  if (service) {
+                    setSelectedService(service);
+                  }
+                  setSelectedQuoteOption("");
+                }}
+              >
+                {quoteServices.map((service) => (
+                  <option key={service} value={service}>{service}</option>
+                ))}
+              </select>
+            </label>
+            {selectedQuoteOption ? (
+              <p className={styles.selectedPackage}>
+                Selected option: <strong>{selectedQuoteOption}</strong>
+              </p>
+            ) : null}
+            {isMovingQuote && selectedCrew ? (
               <p className={styles.selectedPackage}>
                 Selected package: <strong>{selectedCrew.name}</strong>
               </p>
-            ) : (
+            ) : isMovingQuote ? (
               <p className={styles.formHint}>
                 Choose a crew package above or ask us for a recommendation.
               </p>
-            )}
+            ) : null}
             <div className={styles.formGrid}>
               <label>
                 First name
@@ -1085,27 +1316,29 @@ export function MovingServicePage() {
                 />
               </label>
             </div>
-            <label>
-              Number of movers
-              <select
-                value={moverCount}
-                onChange={(event) => setMoverCount(event.target.value)}
-              >
-                <option value="2">2 movers</option>
-                <option value="3">3 movers</option>
-                <option value="4">4 movers</option>
-              </select>
-            </label>
-            {selectedCrew && selectedRate ? (
-              <p className={styles.rateSummary}>
-                {moverCount} movers with {selectedCrew.name}:{" "}
-                <strong>{currency.format(selectedRate)}/hour</strong>
-                <br />
-                {estimatedHours} hours with a {selectedTruck.size} truck (
-                {currency.format(selectedTruck.price)}).
-              </p>
-            ) : null}
-            <details className={styles.handlingDropdown}>
+            {isMovingQuote ? (
+            <>
+              <label>
+                Number of movers
+                <select
+                  value={moverCount}
+                  onChange={(event) => setMoverCount(event.target.value)}
+                >
+                  <option value="2">2 movers</option>
+                  <option value="3">3 movers</option>
+                  <option value="4">4 movers</option>
+                </select>
+              </label>
+              {selectedCrew && selectedRate ? (
+                <p className={styles.rateSummary}>
+                  {moverCount} movers with {selectedCrew.name}:{" "}
+                  <strong>{currency.format(selectedRate)}/hour</strong>
+                  <br />
+                  {estimatedHours} hours with a {selectedTruck.size} truck (
+                  {currency.format(selectedTruck.price)}).
+                </p>
+              ) : null}
+              <details className={styles.handlingDropdown}>
               <summary>
                 <span>
                   Additional items &amp; handling
@@ -1213,12 +1446,24 @@ export function MovingServicePage() {
                   confirmed in writing before booking.
                 </p>
               </div>
-            </details>
+                </details>
+              </>
+            ) : null}
             <label>
-              Move details, timing or special items
+              {selectedService === quoteServices[1]
+                ? "Delivery items, locations and access"
+                : selectedService === quoteServices[2]
+                  ? "Items to remove and property access"
+                  : "Move details, timing or special items"}
               <textarea
                 rows={4}
-                placeholder="Include item type and quantity, make/model, weight, dimensions, both locations, stairs and elevator access, tight turns, disassembly needs, preferred date and any other details."
+                placeholder={
+                  selectedService === quoteServices[1]
+                    ? "Include item names and quantities, dimensions, pickup and drop-off locations, stairs or elevator access, parking, multi-stop or assembly needs, and preferred date."
+                    : selectedService === quoteServices[2]
+                      ? "List items and quantities, share approximate volume and photos by email, and include stairs, parking, access constraints, and preferred date."
+                      : "Include item type and quantity, make/model, weight, dimensions, both locations, stairs and elevator access, tight turns, disassembly needs, preferred date and any other details."
+                }
                 value={contact.details}
                 onChange={(event) =>
                   setContact({ ...contact, details: event.target.value })
@@ -1248,7 +1493,7 @@ export function MovingServicePage() {
             ) : null}
             {submitted ? (
               <p className={styles.formSuccess} role="status">
-                Thanks! Your moving estimate request was received.
+                Thanks! Your {selectedService.toLowerCase()} estimate request was received.
               </p>
             ) : null}
           </form>
