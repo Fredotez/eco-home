@@ -8,13 +8,15 @@ import { ContactSection } from "../components/ContactSection";
 import { HomeHeader } from "../components/HomeHeader";
 import { RealtorPartnerSection } from "../components/RealtorPartnerSection";
 import { contactSection, hero, services, whyChoose } from "../lib/homeData";
+import { googleBusinessProfileUrl } from "../lib/siteLinks";
+import { useQuoteCart } from "../lib/quoteCart";
 
 const popularServices = [
   { number: "01", title: "Moving", description: "Local, residential and commercial moves.", href: "/moving" },
-  { number: "02", title: "Fencing", description: "Privacy, security and clean property lines.", href: "#services" },
+  { number: "02", title: "Fencing", description: "PVC, chain-link, wood and more.", href: "/fence-installation" },
   { number: "03", title: "Interlock", description: "Patios, walkways and outdoor entrances.", href: "/interlock" },
-  { number: "04", title: "Sod", description: "Preparation and premium lawn installation.", href: "#service-outdoor-yard-services" },
-  { number: "05", title: "Driveways", description: "Asphalt sealing and surface protection.", href: "#service-home-improvement-projects" },
+  { number: "04", title: "Sod", description: "Preparation and premium lawn installation.", href: "/sod" },
+  { number: "05", title: "Driveways", description: "Asphalt sealing and surface protection.", href: "/driveway-sealing" },
   { number: "06", title: "Painting", description: "Prepared, protected and professionally finished.", href: "#service-premium-painting-services" },
 ];
 
@@ -55,8 +57,23 @@ function serviceAnchor(title: string) {
   return `service-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 }
 
+function estimateHref(title: string) {
+  const serviceRoutes: Record<string, string> = {
+    "Moving & Transition Support": "/moving#packages",
+    "Interlock Installation & Paver Sealing": "/interlock#quote",
+    "Junk Removal & Property Clearing": "/moving#junk-removal",
+    "Item Delivery & Commercial Logistics": "/moving#delivery",
+    "Handyman & Senior Home Assistance": "/handyman#bookings",
+    "Sod Installation & Lawn Restoration": "/sod#estimator",
+  };
+
+  if (serviceRoutes[title]) return serviceRoutes[title];
+  return `/project-estimate/${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
+
 export default function Home() {
   const [selectedServiceTitle, setSelectedServiceTitle] = useState(services[0]?.title ?? "");
+  const { projects, replaceProjects } = useQuoteCart();
 
   return (
     <div id="top" className={styles.page}>
@@ -173,6 +190,12 @@ export default function Home() {
                     {service.priceEstimate && <span>{service.priceEstimate}</span>}
                   </div>
                   <p>{service.description}</p>
+                  <Link
+                    className={styles.quoteCartButton}
+                    href={estimateHref(service.title)}
+                  >
+                    Build estimate &amp; add to quote <span aria-hidden="true">→</span>
+                  </Link>
                   {service.href ? (
                     <>
                       {service.title === "Moving & Transition Support" ? (
@@ -304,7 +327,8 @@ export default function Home() {
           contact={contactSection}
           services={services}
           selectedServiceTitle={selectedServiceTitle}
-          onSelectedServiceChange={setSelectedServiceTitle}
+          quoteCart={projects}
+          onQuoteCartChange={replaceProjects}
         />
       </main>
 
@@ -317,6 +341,9 @@ export default function Home() {
           <Link href="/#realtor-partners">Realtor Partners</Link>
           <Link href="/blog">Tips &amp; Guides</Link>
           <Link href="/#contact">Contact</Link>
+          <a href={googleBusinessProfileUrl} target="_blank" rel="noopener noreferrer">
+            Google Business Profile
+          </a>
         </nav>
         <small>© {new Date().getFullYear()} Eco-Home Services.</small>
       </footer>

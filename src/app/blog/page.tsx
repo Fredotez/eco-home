@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { googleBusinessProfileUrl } from "../../lib/siteLinks";
 import styles from "./blog.module.css";
 
 export const metadata: Metadata = {
@@ -80,6 +81,9 @@ export default function BlogPage() {
       </section>
       <footer className={styles.footer}>
         <Link href="/#contact">Request a project estimate →</Link>
+        <a href={googleBusinessProfileUrl} target="_blank" rel="noopener noreferrer">
+          Google Business Profile
+        </a>
         <span>Ottawa, Gatineau and surrounding communities</span>
       </footer>
     </main>

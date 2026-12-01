@@ -1,12 +1,12 @@
 .page {
-  --navy: #123f31;
-  --navy-dark: #0a3026;
+  --navy: #183227;
+  --navy-dark: #0d1c16;
   --green: #2f9e44;
-  --lime: #72c653;
+  --lime: #a0df46;
   --cream: #f7f8f3;
-  --ink: #183028;
-  --muted: #64736d;
-  --line: #dce5de;
+  --ink: #16231e;
+  --muted: #64756b;
+  --line: #dce6df;
   min-height: 100vh;
   background: var(--cream);
   color: var(--ink);
@@ -313,6 +313,19 @@
 
 .logisticsCardBody {
   padding: 26px;
+}
+
+.logisticsCardBody .estimateCalculator {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 16px;
+}
+
+.logisticsCardBody .calculatorControls {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
 .logisticsCardBody > .eyebrowDark {
@@ -1646,5 +1659,717 @@
     display: grid;
     grid-template-columns: 1fr;
     padding: 26px 20px;
+  }
+}
+
+.page {
+  background: #f7f8f3;
+}
+
+.hero {
+  width: min(calc(100% - 32px), 1260px);
+  min-height: 620px;
+  margin-top: 18px;
+  border-radius: 20px;
+  box-shadow: 0 22px 65px rgba(18, 63, 49, .12);
+}
+
+.heroImage {
+  object-position: center;
+  filter: saturate(.82);
+}
+
+.heroShade {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 29, 20, .92) 0%,
+    rgba(8, 29, 20, .72) 48%,
+    rgba(8, 29, 20, .18) 100%
+  );
+}
+
+.heroContent {
+  display: grid;
+  width: min(100% - 80px, 1180px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .7fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 82px);
+  padding: 82px 0;
+}
+
+.heroCopy {
+  min-width: 0;
+}
+
+.heroPlanner {
+  display: grid;
+  gap: 12px;
+  padding: 26px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 20px 55px rgba(0,0,0,.2);
+  color: #183227;
+}
+
+.heroPlannerEyebrow {
+  margin: 0;
+  color: #5d922a;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.heroPlanner h2 {
+  margin: 0;
+  color: #183227;
+  font-size: 24px;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+
+.heroPlannerOptions {
+  display: grid;
+  gap: 7px;
+}
+
+.heroPlannerOptions button {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #e0e9e0;
+  border-radius: 9px;
+  background: #fbfcfa;
+  color: #40584e;
+  padding: 10px 12px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+}
+
+.heroPlannerOptions button:hover {
+  border-color: #8fca45;
+  background: #f3f8f0;
+}
+
+.heroPlannerOptions strong {
+  color: #4f891d;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.heroPlanner > a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: #2f9e44;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  position: relative;
+  width: fit-content;
+  padding-left: 70px;
+  color: #a0df46;
+  font-size: 13px;
+  letter-spacing: .14em;
+}
+
+.eyebrow::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 52px;
+  height: 2px;
+  background: #a0df46;
+  content: "";
+}
+
+.heroContent h1 {
+  max-width: 850px;
+  margin-top: 30px;
+  font-size: clamp(46px, 6vw, 78px);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.heroTagline {
+  max-width: 680px;
+  font-size: clamp(17px, 2vw, 21px);
+}
+
+.heroActions {
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.heroActions .button,
+.heroActions .buttonOutline {
+  min-height: 46px;
+  border-radius: 9px;
+  padding: 12px 19px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.heroActions .button {
+  background: #2f9e44;
+}
+
+.heroActions .buttonOutline {
+  border: 1px solid rgba(255,255,255,.55);
+}
+
+.statsBand {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(calc(100% - 80px), 1100px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: -28px auto 0;
+  overflow: hidden;
+  border: 1px solid #e3ebe4;
+  border-radius: 18px;
+  padding: 20px 24px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgba(18, 63, 49, .12);
+  color: #203e31;
+}
+
+.statsBand > div {
+  display: grid;
+  gap: 3px;
+  padding: 4px 20px;
+  border-right: 1px solid #e7eee8;
+}
+
+.statsBand > div:last-child {
+  border-right: 0;
+}
+
+.statsBand strong {
+  color: #183227;
+  font-size: 17px;
+}
+
+.statsBand span {
+  color: #66766e;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.summary,
+.packages,
+.included,
+.process,
+.faq,
+.quoteSection {
+  width: min(calc(100% - 80px), 1260px);
+}
+
+.summary {
+  padding: 86px 0 44px;
+}
+
+.summaryCopy h2,
+.sectionHeading h2,
+.included h2,
+.process h2,
+.faq h2,
+.quoteIntro h2,
+.logisticsHeading h2,
+.specialtyHeading h2 {
+  color: #183227;
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.06;
+}
+
+.summaryCopy > p:last-child {
+  color: #607168;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.basePrice {
+  border-radius: 18px;
+  background: #123f31;
+  box-shadow: 0 16px 40px rgba(18, 63, 49, .12);
+}
+
+.logisticsSection {
+  width: min(calc(100% - 80px), 1260px);
+  padding: 66px 0 76px;
+}
+
+.logisticsHeading {
+  max-width: 760px;
+  margin: 0 0 36px;
+  text-align: left;
+}
+
+.logisticsHeading .eyebrowDark,
+.specialtyHeading .eyebrowDark,
+.sectionHeading .eyebrowDark,
+.included .eyebrowDark,
+.process .eyebrowDark,
+.faq .eyebrowDark {
+  color: #5d922a;
+  font-size: 12px;
+  letter-spacing: .14em;
+}
+
+.logisticsHeading > p:last-child {
+  max-width: 600px;
+  color: #607168;
+}
+
+.logisticsGrid {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.logisticsCard {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  border-color: #e0e9e0;
+  border-radius: 20px;
+  box-shadow: 0 14px 40px rgba(20, 53, 37, .07);
+}
+
+.logisticsImage {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  object-fit: cover;
+}
+
+.logisticsCardBody {
+  padding: clamp(24px, 4vw, 44px);
+}
+
+.logisticsCardBody > .eyebrowDark {
+  color: #5d922a;
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+
+.logisticsCardBody h3 {
+  color: #183227;
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.logisticsCardBody > p:not(.eyebrowDark) {
+  color: #607168;
+  font-size: 14px;
+}
+
+.logisticsCardBody .estimateCalculator {
+  border: 1px solid #e0e9e0;
+  border-radius: 15px;
+  background: #f7f8f3;
+}
+
+.logisticsCardBody .calculatorIntro h3 {
+  font-size: 24px;
+}
+
+.logisticsCardBody .calculatorIntro > p:last-child {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.logisticsCardBody .calculatorControls input,
+.logisticsCardBody .calculatorControls select {
+  border-radius: 8px;
+  background: #fff;
+}
+
+.logisticsCardBody .calculatorControls > .button {
+  min-height: 44px;
+  border-radius: 8px;
+  background: #2f9e44;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.logisticsDetails {
+  border-color: #e0e9e0;
+  border-radius: 12px;
+}
+
+.logisticsDetails summary {
+  color: #183227;
+}
+
+.logisticsPriceRow {
+  color: #607168;
+}
+
+.logisticsPriceRow strong {
+  color: #183227;
+}
+
+.logisticsPriceRow button,
+.junkPackage button {
+  color: #4f891d;
+}
+
+.junkPackage {
+  border-color: #e0e9e0;
+  border-radius: 10px;
+  background: #f7f8f3;
+}
+
+.junkPackage h4 {
+  color: #183227;
+}
+
+.junkPackage > strong {
+  color: #4f891d;
+}
+
+.logisticsCardBody > .logisticsNote {
+  border-left-color: #8fca45;
+  color: #607168;
+}
+
+.packages {
+  padding: 64px 0 74px;
+}
+
+.sectionHeading {
+  margin-bottom: 36px;
+}
+
+.sectionHeading > p {
+  color: #607168;
+}
+
+.packageCard {
+  border-color: #dce6df;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(20, 53, 37, .06);
+}
+
+.featuredPackage {
+  border-color: #8fca45;
+  box-shadow: 0 14px 38px rgba(47, 158, 68, .1);
+}
+
+.packageCard h3 {
+  color: #183227;
+}
+
+.rateList strong {
+  color: #183227;
+}
+
+.packageButton {
+  border-color: #dce6df;
+  border-radius: 8px;
+}
+
+.featuredPackage .packageButton,
+.packageButton:hover {
+  border-color: #2f9e44;
+  background: #2f9e44;
+}
+
+.estimateCalculator {
+  border-color: #e0e9e0;
+  border-radius: 18px;
+  background: #edf4e9;
+}
+
+.calculatorIntro h3 {
+  color: #183227;
+}
+
+.specialtyPricing {
+  width: min(calc(100% - 80px), 1260px);
+  padding: 68px 0 78px;
+}
+
+.pricingPrinciples,
+.pricingCategory {
+  border-color: #dce6df;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(20, 53, 37, .05);
+}
+
+.pricingPrinciples h3,
+.preparationCard h3,
+.pricingCategory summary,
+.pricingRow dd {
+  color: #183227;
+}
+
+.included {
+  border-color: #e0e9e0;
+  border-radius: 20px;
+  box-shadow: 0 14px 40px rgba(20, 53, 37, .07);
+}
+
+.includedList li {
+  color: #496156;
+}
+
+.process {
+  padding: 80px 0;
+}
+
+.processList li {
+  border-color: #dce6df;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(20, 53, 37, .04);
+}
+
+.faqItem {
+  border-color: #dce6df;
+  border-radius: 12px;
+}
+
+.quoteSection {
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0b382b, #123f31);
+}
+
+.footer {
+  gap: 18px 30px;
+  padding-right: max(40px, calc((100vw - 1260px) / 2));
+  padding-left: max(40px, calc((100vw - 1260px) / 2));
+  background: #0d1c16;
+}
+
+.footer > strong {
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: .04em;
+}
+
+.footer > strong span {
+  color: #a0df46;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer nav a {
+  color: #d0ded5;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.footer nav a:hover {
+  color: #b9ee9a;
+}
+
+.quickContact {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 590px;
+  }
+
+  .heroContent {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, .7fr);
+    gap: 28px;
+  }
+
+  .logisticsCard {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  }
+
+  .logisticsImage {
+    min-height: 100%;
+  }
+
+  .summary,
+  .logisticsSection,
+  .packages,
+  .specialtyPricing,
+  .included,
+  .process,
+  .faq,
+  .quoteSection {
+    width: calc(100% - 48px);
+  }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    width: calc(100% - 28px);
+    min-height: 590px;
+    margin-top: 14px;
+    border-radius: 18px;
+  }
+
+  .heroShade {
+    background: linear-gradient(90deg, rgba(8, 29, 20, .9), rgba(8, 29, 20, .58));
+  }
+
+  .heroContent {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    width: calc(100% - 40px);
+    padding: 54px 0;
+  }
+
+  .heroPlanner {
+    max-width: 420px;
+    padding: 18px;
+  }
+
+  .heroContent h1 {
+    margin-top: 25px;
+    font-size: clamp(42px, 12vw, 58px);
+  }
+
+  .heroActions {
+    display: grid;
+    max-width: 340px;
+  }
+
+  .statsBand {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr;
+    margin-top: -22px;
+    padding: 12px 18px;
+  }
+
+  .statsBand > div {
+    padding: 10px 4px;
+    border-right: 0;
+    border-bottom: 1px solid #e7eee8;
+  }
+
+  .statsBand > div:last-child {
+    border-bottom: 0;
+  }
+
+  .summary,
+  .logisticsSection,
+  .packages,
+  .specialtyPricing,
+  .included,
+  .process,
+  .faq,
+  .quoteSection {
+    width: calc(100% - 36px);
+  }
+
+  .summary {
+    padding: 58px 0 36px;
+  }
+
+  .logisticsSection {
+    padding: 44px 0 48px;
+  }
+
+  .logisticsHeading {
+    margin-bottom: 24px;
+  }
+
+  .logisticsCard {
+    grid-template-columns: 1fr;
+    border-radius: 16px;
+  }
+
+  .logisticsImage {
+    height: 230px;
+    min-height: 0;
+  }
+
+  .logisticsCardBody {
+    padding: 22px 18px;
+  }
+
+  .logisticsCardBody .estimateCalculator {
+    padding: 16px;
+  }
+
+  .logisticsInclusions {
+    grid-template-columns: 1fr;
+  }
+
+  .junkPackageGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .packages {
+    padding: 48px 0;
+  }
+
+  .specialtyPricing {
+    padding: 48px 0;
+  }
+
+  .process {
+    padding: 52px 0;
+  }
+
+  .quoteSection {
+    margin-bottom: 40px;
+  }
+
+  .footer {
+    padding: 26px 20px 90px;
+  }
+
+  .quickContact {
+    position: fixed;
+    z-index: 40;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 8px;
+    border: 3px solid #123f31;
+    border-radius: 17px;
+    background: #123f31;
+    box-shadow: 0 10px 30px rgba(18, 63, 49, .22);
+  }
+
+  .quickContact a {
+    display: flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #fff;
+    color: #183227;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .quickContact a:last-child {
+    background: #2f9e44;
+    color: #fff;
   }
 }

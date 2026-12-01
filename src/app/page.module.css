@@ -119,6 +119,25 @@
 .serviceBody p { min-height: 66px; margin: 16px 0 22px; color: #66776d; font-size: 14px; line-height: 1.55; }
 .serviceBody a { font-size: 14px; }
 .serviceBody .movingPricingLink { display: inline-block; margin: 0 0 12px; color: #536b5d; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.quoteCartButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  margin: -10px 12px 18px 0;
+  padding: 9px 12px;
+  border: 1px solid #76a94a;
+  border-radius: 7px;
+  background: #fff;
+  color: #39701c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+}
+.quoteServiceChoices { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; max-height: 220px; overflow-y: auto; }
+.quoteServiceChoice { display: flex !important; grid-template-columns: none !important; align-items: start; gap: 8px !important; padding: 8px; border: 1px solid #dce5de; border-radius: 7px; background: #fff; font-size: 11px !important; line-height: 1.35; }
+.quoteServiceChoice input { width: 15px; min-height: 15px; margin: 1px 0 0; accent-color: #69aa28; }
 
 .contactSection { padding: 0 0 110px; }
 .contactFormCard { padding: 58px 70px; border-radius: 16px; background: #edf4e9; }
@@ -375,6 +394,20 @@
   .siteHeader > .primaryCta { padding: 11px 14px; font-size: 11px; }
 }
 
+@media (max-width: 800px) {
+  .siteHeader { min-height: 72px; padding: 10px 16px; }
+  .brandLogo { width: 150px; height: 62px; }
+  .siteHeader > .primaryCta { display: none; }
+  .mobileToggle { display: inline-flex; }
+  .navigation { position: absolute; top: 100%; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 8px 16px 16px; border-top: 1px solid #e7eee8; background: #fff; box-shadow: 0 20px 35px rgba(18,63,49,.12); }
+  .navigationOpen { display: grid; }
+  .navigation > a, .menuToggle { display: flex; width: 100%; min-height: 46px; align-items: center; padding: 10px 8px; border-bottom: 1px solid #e7eee8; text-align: left; }
+  .servicesMenu { width: 100%; }
+  .menuToggle { justify-content: space-between; }
+  .menuPanel { position: static; width: auto; grid-template-columns: 1fr 1fr; gap: 3px; padding: 6px 0; border: 0; border-radius: 0; box-shadow: none; }
+  .menuPanel a { display: flex; min-height: 42px; align-items: center; padding: 8px; font-size: 12px; }
+}
+
 @media (max-width: 680px) {
   .utilityBar { display: grid; gap: 5px; padding: 9px 16px; font-size: 11px; }
   .utilityBar div { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -407,4 +440,5 @@
   .tipCard { min-height: auto; }
   .contactSection { gap: 26px; padding: 26px 18px; margin-bottom: 54px; border-radius: 22px; }
   .contactFormCard { padding: 20px 15px; }
+  .quoteServiceChoices { grid-template-columns: 1fr; max-height: 180px; }
 }
