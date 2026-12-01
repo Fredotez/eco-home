@@ -4,22 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import styles from "../app/page.module.css";
+import { QuoteCartWidget } from "./QuoteCartWidget";
 
 const serviceLinks = [
   { label: "Moving", href: "/moving" },
-  { label: "PVC Fence Installation", href: "/#services" },
+  { label: "Fence Installation", href: "/fence-installation" },
   { label: "Interlock", href: "/interlock" },
   { label: "Painting", href: "/#service-premium-painting-services" },
-  { label: "Sod Installation", href: "/#service-outdoor-yard-services" },
-  { label: "Driveway Sealing", href: "/#service-home-improvement-projects" },
+  { label: "Sod Installation", href: "/sod" },
+  { label: "Driveway Sealing", href: "/driveway-sealing" },
   { label: "Cleaning", href: "/#services" },
   { label: "Junk Removal", href: "/moving#junk-removal" },
-  { label: "Landscaping", href: "/#service-outdoor-yard-services" },
   {
     label: "Delivery",
     href: "/moving#delivery",
   },
-  { label: "Repairs & Handyman", href: "/#service-repairs-handyman-work" },
+  { label: "Handyman & Senior Assistance", href: "/handyman" },
   { label: "Seasonal Services", href: "/#service-seasonal-maintenance" },
 ];
 
@@ -91,6 +91,9 @@ export function HomeHeader() {
           className={menuOpen ? `${styles.navigation} ${styles.navigationOpen}` : styles.navigation}
           aria-label="Main navigation"
         >
+          <Link href="/" onClick={closeMenus}>
+            Home
+          </Link>
           <div className={styles.servicesMenu}>
             <button
               className={styles.menuToggle}
@@ -153,6 +156,7 @@ export function HomeHeader() {
           {menuOpen ? "Close" : "Menu"}
         </button>
       </header>
+      <QuoteCartWidget />
     </>
   );
 }

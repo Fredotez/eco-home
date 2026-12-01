@@ -2,17 +2,20 @@ import { ContactForm } from "./ContactForm";
 import type { ContactSection as ContactSectionType } from "../types/home";
 import styles from "../app/page.module.css";
 import type { ServiceItem } from "../types/home";
+import type { QuoteProject } from "../lib/quoteCart";
 
 export function ContactSection({
   contact,
   services,
   selectedServiceTitle,
-  onSelectedServiceChange,
+  quoteCart,
+  onQuoteCartChange,
 }: {
   contact: ContactSectionType;
   services: ServiceItem[];
   selectedServiceTitle: string;
-  onSelectedServiceChange: (title: string) => void;
+  quoteCart: QuoteProject[];
+  onQuoteCartChange: (projects: QuoteProject[]) => void;
 }) {
   const selectedService = services.find((service) => service.title === selectedServiceTitle) ?? services[0];
 
@@ -30,7 +33,8 @@ export function ContactSection({
       <ContactForm
         services={services}
         selectedService={selectedService}
-        onSelectedServiceChange={onSelectedServiceChange}
+        quoteCart={quoteCart}
+        onQuoteCartChange={onQuoteCartChange}
       />
     </section>
   );

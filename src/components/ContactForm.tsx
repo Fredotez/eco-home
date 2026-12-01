@@ -3,6 +3,7 @@
 import { useState } from "react";
 import styles from "../app/page.module.css";
 import type { ServiceItem } from "../types/home";
+import type { QuoteProject } from "../lib/quoteCart";
 
 type FormState = {
   firstName: string;
@@ -16,11 +17,13 @@ type FormState = {
 export function ContactForm({
   services,
   selectedService,
-  onSelectedServiceChange,
+  quoteCart,
+  onQuoteCartChange,
 }: {
   services: ServiceItem[];
   selectedService?: ServiceItem;
-  onSelectedServiceChange: (title: string) => void;
+  quoteCart: QuoteProject[];
+  onQuoteCartChange: (projects: QuoteProject[]) => void;
 }) {
   const [form, setForm] = useState<FormState>({
     firstName: "",
@@ -42,7 +45,24 @@ export function ContactForm({
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, service: selectedService?.title ?? "" }),
+        body: JSON.stringify({
+          ...form,
+          service: quoteCart.length > 0
+            ? [...new Set(quoteCart.map((project) => project.service))].join(", ")
+            : selectedService?.title ?? "",
+          services: quoteCart.length > 0
+            ? [...new Set(quoteCart.map((project) => project.service))]
+            : selectedService ? [selectedService.title] : [],
+          message: [
+            form.message,
+            quoteCart.length > 0
+              ? `Projects in quote cart:\n${quoteCart.map((project) => [
+                  `- ${project.service}${project.estimate ? ` — ${project.estimate}` : ""}`,
+                  project.details,
+                ].join("\n")).join("\n\n")}`
+              : "",
+          ].filter(Boolean).join("\n\n"),
+        }),
       });
       const data = await response.json().catch(() => ({}));
 
@@ -87,10 +107,29 @@ export function ContactForm({
 
         <fieldset className={styles.formFieldSet}>
           <legend className={styles.formFieldSetLegend}>Requested services</legend>
-          <select id="service-select" value={selectedService?.title ?? ""}
-            onChange={(event) => onSelectedServiceChange(event.target.value)} className={styles.formSelect}>
-            {services.map((service) => <option key={service.title} value={service.title}>{service.title}</option>)}
-          </select>
+          <div className={styles.quoteServiceChoices}>
+            {services.map((service) => {
+              const checked = quoteCart.some((project) => project.service === service.title);
+              return (
+                <label key={service.title} className={styles.quoteServiceChoice}>
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => onQuoteCartChange(
+                      checked
+                        ? quoteCart.filter((project) => project.service !== service.title)
+                        : [...quoteCart, {
+                            id: crypto.randomUUID(),
+                            service: service.title,
+                            details: "Project details to follow.",
+                          }],
+                    )}
+                  />
+                  <span>{service.title}</span>
+                </label>
+              );
+            })}
+          </div>
         </fieldset>
 
         <label className={styles.formLabel}>

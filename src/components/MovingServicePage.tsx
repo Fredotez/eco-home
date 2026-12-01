@@ -3,6 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { HomeHeader } from "./HomeHeader";
+import { googleBusinessProfileUrl } from "../lib/siteLinks";
+import { useQuoteCart } from "../lib/quoteCart";
 import styles from "../app/moving/moving.module.css";
 
 type CrewPackage = {
@@ -59,18 +62,24 @@ const quoteServices = [
 ] as const;
 
 const deliveryOptions = [
-  { name: "Chair, small desk or single flat-pack item", price: "From $150" },
-  { name: "Mattress or box spring", price: "From $150" },
-  { name: "Sofa or loveseat", price: "From $175" },
-  { name: "Dresser or standard cabinet", price: "From $175" },
+  { name: "Chair, small desk or single flat-pack item", price: "From $150", startingPrice: 150 },
+  { name: "Mattress or box spring", price: "From $150", startingPrice: 150 },
+  { name: "Sofa or loveseat", price: "From $175", startingPrice: 175 },
+  { name: "Dresser or standard cabinet", price: "From $175", startingPrice: 175 },
   {
     name: "Washer, dryer, stove or standard refrigerator",
     price: "From $200 per appliance",
+    startingPrice: 200,
   },
-  { name: "Dining table and up to four chairs", price: "From $225" },
-  { name: "Sectional sofa (up to three sections)", price: "From $250" },
-  { name: "Treadmill or elliptical", price: "From $275" },
-  { name: "Two to three standard furniture items", price: "From $250" },
+  { name: "Dining table and up to four chairs", price: "From $225", startingPrice: 225 },
+  { name: "Sectional sofa (up to three sections)", price: "From $250", startingPrice: 250 },
+  { name: "Treadmill or elliptical", price: "From $275", startingPrice: 275 },
+  { name: "Two to three standard furniture items", price: "From $250", startingPrice: 250 },
+  { name: "White-glove delivery", price: "Custom quote", startingPrice: null },
+  { name: "Small commercial delivery", price: "From $249", startingPrice: 249 },
+  { name: "Standard commercial delivery", price: "Custom quote", startingPrice: null },
+  { name: "Large commercial delivery", price: "From $599", startingPrice: 599 },
+  { name: "Commercial project delivery", price: "Custom quote", startingPrice: null },
 ];
 
 const deliveryInclusions = [
@@ -491,12 +500,17 @@ const currency = new Intl.NumberFormat("en-CA", {
 });
 
 export function MovingServicePage() {
+  const { addProject } = useQuoteCart();
   const [selectedPackage, setSelectedPackage] = useState<string>(
     crewPackages[0].name,
   );
   const [selectedService, setSelectedService] =
     useState<(typeof quoteServices)[number]>(quoteServices[0]);
   const [selectedQuoteOption, setSelectedQuoteOption] = useState("");
+  const [deliveryOption, setDeliveryOption] = useState(deliveryOptions[0].name);
+  const [deliveryAccess, setDeliveryAccess] = useState("Standard access");
+  const [deliveryEstimateCalculated, setDeliveryEstimateCalculated] =
+    useState(false);
   const [moverCount, setMoverCount] = useState("2");
   const [truckSize, setTruckSize] = useState(truckOptions[0].size);
   const [movingHours, setMovingHours] = useState("3");
@@ -523,6 +537,9 @@ export function MovingServicePage() {
     crewPackages[0].rates[0];
   const selectedTruck =
     truckOptions.find((truck) => truck.size === truckSize) ?? truckOptions[0];
+  const selectedDeliveryOption =
+    deliveryOptions.find((option) => option.name === deliveryOption) ??
+    deliveryOptions[0];
   const isMovingQuote =
     selectedService === quoteServices[0] ||
     selectedService === quoteServices[3];
@@ -559,6 +576,43 @@ export function MovingServicePage() {
   const movingBaseSubtotal = selectedRate * estimatedHours + selectedTruck.price;
   const estimatedSubtotalMin = movingBaseSubtotal + handlingSubtotal.min;
   const estimatedSubtotalMax = movingBaseSubtotal + handlingSubtotal.max;
+
+  function addMovingEstimateToCart() {
+    const details = [
+      `Crew: ${selectedCrew?.name ?? "To be confirmed"}, ${moverCount} movers for ${estimatedHours} hours.`,
+      `Truck: ${selectedTruck.size} (${currency.format(selectedTruck.price)}).`,
+      selectedHandlingItems.length > 0
+        ? `Additional handling: ${selectedHandlingItems.map((item) => `${item.quantity} × ${item.name}`).join(", ")}.`
+        : "",
+    ].filter(Boolean).join("\n");
+    const estimate = customQuoteItems.length > 0
+      ? `From ${currency.format(estimatedSubtotalMin)} + custom-priced items before tax`
+      : `${formatEstimatedPrice(estimatedSubtotalMin, estimatedSubtotalMax, hasUnboundedHandlingPrice)} before tax`;
+    addProject({ service: "Moving & Transition Support", estimate, details });
+  }
+
+  function addDeliveryToCart(
+    option: (typeof deliveryOptions)[number],
+    access: string,
+  ) {
+    addProject({
+      service: "Item Delivery & Commercial Logistics",
+      estimate: option.startingPrice === null ? undefined : `${option.price} before tax`,
+      details: [
+        `Selected delivery: ${option.name}.`,
+        `Access: ${access}.`,
+        option.startingPrice === null ? "Custom price to be confirmed after scope review." : "",
+      ].filter(Boolean).join("\n"),
+    });
+  }
+
+  function addJunkRemovalToCart(option: (typeof junkRemovalPackages)[number]) {
+    addProject({
+      service: "Junk Removal & Property Clearing",
+      estimate: option.price === "Custom quote" ? undefined : `${option.price} before tax`,
+      details: `${option.name}. ${option.description}`,
+    });
+  }
 
   function updateHandlingQuantity(id: string, value: string) {
     const quantity = Math.max(0, Math.floor(Number(value) || 0));
@@ -724,33 +778,7 @@ export function MovingServicePage() {
 
   return (
     <div className={styles.page} id="top">
-      <div className={styles.utilityBar}>
-        <span>Serving Ottawa, Gatineau and surrounding communities</span>
-        <div>
-          <a href="tel:+13433140177">343-314-0177</a>
-          <a href="mailto:info@ecohomeservices.ca">info@ecohomeservices.ca</a>
-        </div>
-      </div>
-
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="Eco-Home Services home">
-          <Image
-            src="/img/Logo-Reference.png"
-            alt="Eco-Home Services"
-            width={160}
-            height={66}
-          />
-        </Link>
-        <nav className={styles.navigation} aria-label="Main navigation">
-          <Link href="/#services">All Services</Link>
-          <a href="#delivery">Delivery</a>
-          <a href="#junk-removal">Junk Removal</a>
-          <a href="#quote">Get a Quote</a>
-        </nav>
-        <a className={styles.headerButton} href="tel:+13433140177">
-          Call Now
-        </a>
-      </header>
+      <HomeHeader />
 
       <main>
         <section className={styles.hero}>
@@ -764,23 +792,56 @@ export function MovingServicePage() {
           />
           <div className={styles.heroShade} />
           <div className={styles.heroContent}>
-            <p className={styles.eyebrow}>Maple Movers by Eco-Home Services</p>
-            <h1>Moving, Delivery &amp; Junk Removal</h1>
-            <p className={styles.heroTagline}>
-              A smoother move, with careful delivery and property clearing from one local team.
-            </p>
-            <div className={styles.heroActions}>
-              <a className={styles.button} href="#quote">
-                Request a Quote
-              </a>
-              <a className={styles.buttonOutline} href="#delivery">
-                Explore Delivery &amp; Clearing
-              </a>
-              <a className={styles.buttonOutline} href="tel:+13433140177">
-                Call 343-314-0177
-              </a>
+            <div className={styles.heroCopy}>
+              <p className={styles.eyebrow}>Maple Movers by Eco-Home Services</p>
+              <h1>Moving, Delivery &amp; Junk Removal</h1>
+              <p className={styles.heroTagline}>
+                A smoother move, with careful delivery and property clearing from one local team.
+              </p>
+              <div className={styles.heroActions}>
+                <a className={styles.button} href="#quote">
+                  Request a Quote
+                </a>
+                <a className={styles.buttonOutline} href="#delivery">
+                  Explore Delivery &amp; Clearing
+                </a>
+                <a className={styles.buttonOutline} href="tel:+13433140177">
+                  Call 343-314-0177
+                </a>
+              </div>
             </div>
+            <aside className={styles.heroPlanner} aria-label="Plan your project">
+              <p className={styles.heroPlannerEyebrow}>Plan your project</p>
+              <h2>What can we help with?</h2>
+              <div className={styles.heroPlannerOptions}>
+                <button
+                  type="button"
+                  onClick={() => chooseQuoteOption(quoteServices[0], "Moving estimate")}
+                >
+                  <span>Moving</span><strong>From $120/hour</strong>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => chooseQuoteOption(quoteServices[1], "Delivery estimate")}
+                >
+                  <span>Item delivery</span><strong>From $150</strong>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => chooseQuoteOption(quoteServices[2], "Junk removal estimate")}
+                >
+                  <span>Junk removal</span><strong>From $149</strong>
+                </button>
+              </div>
+              <a href="#packages">Start my estimate <span aria-hidden="true">→</span></a>
+            </aside>
           </div>
+        </section>
+
+        <section className={styles.statsBand} aria-label="Company highlights">
+          <div><strong>2019</strong><span>Serving local property owners since</span></div>
+          <div><strong>Ottawa</strong><span>Local moving, delivery and clearing</span></div>
+          <div><strong>One team</strong><span>Multiple services, one point of contact</span></div>
         </section>
 
         <section className={styles.summary}>
@@ -826,6 +887,83 @@ export function MovingServicePage() {
                   household items, business goods and project materials. Local
                   delivery starts at $150 with standard access, plus applicable tax.
                 </p>
+                <div className={`${styles.estimateCalculator} ${styles.deliveryCalculator}`}>
+                  <div className={styles.calculatorIntro}>
+                    <p className={styles.eyebrowDark}>Delivery estimate</p>
+                    <h3>Calculate my estimate.</h3>
+                    <p>
+                      Get a preliminary starting estimate. Access, distance
+                      and the complete scope are confirmed in your written quote.
+                    </p>
+                  </div>
+                  <div className={styles.calculatorControls}>
+                    <label>
+                      Delivery item or package
+                      <select
+                        value={deliveryOption}
+                        onChange={(event) => {
+                          setDeliveryOption(event.target.value);
+                          setDeliveryEstimateCalculated(false);
+                        }}
+                      >
+                        {deliveryOptions.map((option) => (
+                          <option key={option.name} value={option.name}>
+                            {option.name} · {option.price}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      Access
+                      <select
+                        value={deliveryAccess}
+                        onChange={(event) => {
+                          setDeliveryAccess(event.target.value);
+                          setDeliveryEstimateCalculated(false);
+                        }}
+                      >
+                        <option>Standard access</option>
+                        <option>Stairs or elevator</option>
+                        <option>Long carry / difficult access</option>
+                      </select>
+                    </label>
+                    <button
+                      className={styles.button}
+                      type="button"
+                      onClick={() => {
+                        setDeliveryEstimateCalculated(true);
+                        setSelectedService(quoteServices[1]);
+                        setSelectedQuoteOption(
+                          `${selectedDeliveryOption.name} (${selectedDeliveryOption.price}); ${deliveryAccess}`,
+                        );
+                      }}
+                    >
+                      Calculate estimate
+                    </button>
+                    {deliveryEstimateCalculated ? (
+                      <div className={styles.calculatorResult} aria-live="polite">
+                        <span>Preliminary estimate (CAD)</span>
+                        <strong>
+                          {selectedDeliveryOption.startingPrice === null
+                            ? "Custom quote required"
+                            : `From ${currency.format(selectedDeliveryOption.startingPrice)}`}
+                        </strong>
+                        <p>
+                          {selectedDeliveryOption.price} · {deliveryAccess} ·
+                          {" "}plus applicable tax. Final pricing is confirmed
+                          after review of the complete scope.
+                        </p>
+                        <button
+                          className={styles.button}
+                          type="button"
+                          onClick={() => addDeliveryToCart(selectedDeliveryOption, deliveryAccess)}
+                        >
+                          Add delivery to quote cart
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
                 <details className={styles.logisticsDetails} open>
                   <summary>
                     <span>Common local delivery prices</span>
@@ -836,16 +974,8 @@ export function MovingServicePage() {
                       <div className={styles.logisticsPriceRow} key={option.name}>
                         <span>{option.name}</span>
                         <strong>{option.price}</strong>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            chooseQuoteOption(
-                              quoteServices[1],
-                              `${option.name} (${option.price})`,
-                            )
-                          }
-                        >
-                          Add to my estimate
+                        <button type="button" onClick={() => addDeliveryToCart(option, deliveryAccess)}>
+                          Add to quote cart
                         </button>
                       </div>
                     ))}
@@ -885,16 +1015,8 @@ export function MovingServicePage() {
                       <h4>{option.name}</h4>
                       <strong>{option.price}</strong>
                       <p>{option.description}</p>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          chooseQuoteOption(
-                            quoteServices[2],
-                            `${option.name} (${option.price})`,
-                          )
-                        }
-                      >
-                        Add to my estimate
+                      <button type="button" onClick={() => addJunkRemovalToCart(option)}>
+                        Add to quote cart
                       </button>
                     </article>
                   ))}
@@ -1052,6 +1174,13 @@ export function MovingServicePage() {
               <p className={styles.truckPriceNote}>
                 Truck charges: 15 ft — $150 · 20 ft — $200 · 26 ft — $250.
               </p>
+              <button
+                type="button"
+                className={styles.button}
+                onClick={addMovingEstimateToCart}
+              >
+                Add this estimate to quote cart
+              </button>
             </div>
           </div>
           <p className={styles.packageNote}>
@@ -1501,18 +1630,24 @@ export function MovingServicePage() {
       </main>
 
       <footer className={styles.footer}>
-        <Link className={styles.brand} href="/" aria-label="Eco-Home Services home">
-          <Image
-            src="/img/Logo-Reference.png"
-            alt=""
-            width={140}
-            height={58}
-          />
-        </Link>
-        <p>Moving · Fencing · Interlock · Painting · Sod · Property Services</p>
-        <p>Ottawa, Gatineau and surrounding communities</p>
+        <strong>ECO-HOME <span>SERVICES</span></strong>
+        <span>Moving · Delivery · Junk Removal · Property Services</span>
+        <span>Ottawa, Gatineau and surrounding communities</span>
+        <nav aria-label="Footer navigation">
+          <Link href="/#services">Services</Link>
+          <Link href="/#realtor-partners">Realtor Partners</Link>
+          <Link href="/blog">Tips &amp; Guides</Link>
+          <Link href="/#contact">Contact</Link>
+          <a href={googleBusinessProfileUrl} target="_blank" rel="noopener noreferrer">
+            Google Business Profile
+          </a>
+        </nav>
         <small>© {new Date().getFullYear()} Eco-Home Services.</small>
       </footer>
+      <div className={styles.quickContact} aria-label="Quick contact options">
+        <a href="tel:+13433140177">Call 343-314-0177</a>
+        <a href="#quote">Get a Quote</a>
+      </div>
     </div>
   );
 }

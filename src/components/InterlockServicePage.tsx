@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { googleBusinessProfileUrl } from "../lib/siteLinks";
+import { useQuoteCart } from "../lib/quoteCart";
 import pageStyles from "../app/moving/moving.module.css";
 import styles from "../app/interlock/interlock.module.css";
 
@@ -184,9 +186,11 @@ type QuoteForm = {
   service: string;
   finish: string;
   details: string;
+  area: string;
 };
 
 export function InterlockServicePage() {
+  const { addProject } = useQuoteCart();
   const [form, setForm] = useState<QuoteForm>({
     firstName: "",
     lastName: "",
@@ -195,18 +199,53 @@ export function InterlockServicePage() {
     service: "Interlock installation",
     finish: "Natural matte",
     details: "",
+    area: "",
   });
   const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [cartMessage, setCartMessage] = useState("");
+
+  const area = Number(form.area);
+  const installEstimate =
+    form.service === "Interlock installation" &&
+    Number.isFinite(area) &&
+    area > 0
+      ? area * 25
+      : null;
 
   function chooseTreatment(service: string) {
     setForm((current) => ({ ...current, service }));
+    setCartMessage("");
     document.getElementById("quote")?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "auto"
         : "smooth",
     });
+  }
+
+  function addInterlockToCart() {
+    const isInstallation = form.service === "Interlock installation";
+    if (isInstallation && (!Number.isFinite(area) || area <= 0)) {
+      setError("Enter the approximate project area to calculate a starting estimate.");
+      return;
+    }
+
+    addProject({
+      service: "Interlock Installation & Paver Sealing",
+      estimate: installEstimate === null
+        ? undefined
+        : `${new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 }).format(installEstimate)} starting estimate before HST`,
+      details: [
+        `Requested work: ${form.service}.`,
+        isInstallation ? `Approximate area: ${area} sq. ft.` : "",
+        `Preferred finish: ${form.finish}.`,
+        form.details.trim() ? `Project details: ${form.details.trim()}` : "",
+        installEstimate === null ? "Custom pricing to be confirmed after site review." : "Installation pricing starts at $25 per sq. ft.; final pricing depends on scope and site conditions.",
+      ].filter(Boolean).join("\n"),
+    });
+    setCartMessage("Added to your quote cart. Continue adding projects or submit your combined request from the cart.");
+    setError(null);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -216,6 +255,7 @@ export function InterlockServicePage() {
 
     const message = [
       `Requested service: ${form.service}`,
+      form.area ? `Approximate installation area: ${form.area} sq. ft.` : "",
       `Preferred sealer finish: ${form.finish}`,
       form.details.trim(),
     ]
@@ -578,6 +618,26 @@ export function InterlockServicePage() {
                 ))}
               </select>
             </label>
+            {form.service === "Interlock installation" ? (
+              <label>
+                Approximate installation area (sq. ft.)
+                <input
+                  type="number"
+                  min="1"
+                  step="1"
+                  value={form.area}
+                  onChange={(event) => {
+                    setForm({ ...form, area: event.target.value });
+                    setCartMessage("");
+                  }}
+                />
+              </label>
+            ) : null}
+            {form.service === "Interlock installation" && installEstimate !== null ? (
+              <p className={pageStyles.selectedPackage}>
+                Starting estimate: <strong>{new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 }).format(installEstimate)}</strong> before HST, based on $25/sq. ft.
+              </p>
+            ) : null}
             <label>
               Preferred sealer finish
               <select
@@ -601,6 +661,14 @@ export function InterlockServicePage() {
                 }
               />
             </label>
+            <button
+              className={pageStyles.button}
+              type="button"
+              onClick={addInterlockToCart}
+            >
+              Add this project to quote cart
+            </button>
+            {cartMessage ? <p className={pageStyles.formSuccess} role="status">{cartMessage}</p> : null}
             <button
               className={pageStyles.button}
               type="submit"
@@ -634,6 +702,9 @@ export function InterlockServicePage() {
         </Link>
         <p>Moving · Fencing · Interlock · Painting · Sod · Property Services</p>
         <p>Ottawa, Gatineau and surrounding communities</p>
+        <a href={googleBusinessProfileUrl} target="_blank" rel="noopener noreferrer">
+          Google Business Profile
+        </a>
         <small>© {new Date().getFullYear()} Eco-Home Services.</small>
       </footer>
     </div>
