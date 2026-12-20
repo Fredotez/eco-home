@@ -56,7 +56,7 @@ export function QuoteCartWidget() {
                 </article>
               ))}
             </div>
-            <Link className={styles.submit} href="/#contact" onClick={() => setOpen(false)}>
+            <Link className={styles.submit} href="/contact" onClick={() => setOpen(false)}>
               Request a quote for {projects.length} {projects.length === 1 ? "project" : "projects"}
             </Link>
           </aside>

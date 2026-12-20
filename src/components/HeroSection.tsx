@@ -13,10 +13,10 @@ export function HeroSection({ hero, stats }: { hero: HeroSectionType; stats: Sta
             <p className={styles.heroText}>{hero.description}</p>
           </div>
           <div className={styles.heroActions}>
-            <a href="#services" className={styles.primaryButton}>
+            <a href="/services" className={styles.primaryButton}>
               {hero.primaryAction}
             </a>
-            <a href="#contact" className={styles.secondaryButton}>
+            <a href="/contact" className={styles.secondaryButton}>
               {hero.secondaryAction}
             </a>
           </div>

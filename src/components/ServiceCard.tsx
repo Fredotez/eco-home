@@ -73,7 +73,7 @@ export function ServiceCard({ services }: { services: ServiceItem[] }) {
                 ))}
               </ul>
             </div>
-            <a href="#contact" className={styles.serviceLink}>Talk to us about this <span aria-hidden="true">→</span></a>
+            <a href="/contact" className={styles.serviceLink}>Talk to us about this <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>

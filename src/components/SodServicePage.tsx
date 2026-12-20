@@ -4,6 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
 import { HomeHeader } from "./HomeHeader";
+import {
+  EstimateContactFields,
+  type EstimateContactInfo,
+} from "./EstimateContactFields";
 import { useQuoteCart } from "../lib/quoteCart";
 import { googleBusinessProfileUrl } from "../lib/siteLinks";
 import styles from "../app/sod/sod.module.css";
@@ -63,13 +67,6 @@ const addOnPrices = [
   ["Major grading, drainage or irrigation", "Custom quote"],
 ];
 
-type ContactDetails = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone: string;
-};
-
 function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-CA", {
     style: "currency",
@@ -84,11 +81,12 @@ export function SodServicePage() {
   const [packageIndex, setPackageIndex] = useState(1);
   const [restrictedAccess, setRestrictedAccess] = useState(false);
   const [soilAmendment, setSoilAmendment] = useState(false);
-  const [contact, setContact] = useState<ContactDetails>({
+  const [contact, setContact] = useState<EstimateContactInfo>({
     firstName: "",
     lastName: "",
     email: "",
     phone: "",
+    address: "",
   });
   const [consent, setConsent] = useState(false);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
@@ -133,6 +131,8 @@ export function SodServicePage() {
         `Package: ${selectedPackage.name}.`,
         `Access: ${restrictedAccess ? "Restricted backyard (+$250)" : "Easy access"}.`,
         `Additional soil amendment allowance: ${soilAmendment ? "Yes (+$0.75/sq. ft.)" : "No"}.`,
+        contact.address.trim() ? `Project address: ${contact.address.trim()}.` : "",
+        "Final pricing requires an in-person site review.",
       ].join("\n"),
     });
     setCartMessage("Added to your quote cart. Continue adding projects or submit your combined request from the cart.");
@@ -160,6 +160,7 @@ export function SodServicePage() {
       `Additional soil amendment allowance: ${soilAmendment ? "Yes (+$0.75/sq. ft.)" : "No"}`,
       `Estimated total before HST: ${formatCurrency(estimate.subtotal)}`,
       `Estimated total with 13% HST: ${formatCurrency(estimate.total)}`,
+      "Final pricing requires an in-person site review.",
     ].join("\n");
 
     try {
@@ -168,6 +169,8 @@ export function SodServicePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...contact,
+          services: ["Sod Installation & Lawn Restoration"],
+          consent,
           service: "Sod Installation & Lawn Restoration",
           message,
         }),
@@ -393,69 +396,16 @@ export function SodServicePage() {
             ) : (
               <form className={styles.contactForm} onSubmit={handleSubmit}>
                 <h3>Request your estimate directly</h3>
-                <div className={styles.contactGrid}>
-                  <label>
-                    First name
-                    <input
-                      type="text"
-                      autoComplete="given-name"
-                      required
-                      value={contact.firstName}
-                      onChange={(event) => {
-                        setContact({ ...contact, firstName: event.target.value });
-                        invalidateEstimate();
-                      }}
-                    />
-                  </label>
-                  <label>
-                    Last name
-                    <input
-                      type="text"
-                      autoComplete="family-name"
-                      required
-                      value={contact.lastName}
-                      onChange={(event) => {
-                        setContact({ ...contact, lastName: event.target.value });
-                        invalidateEstimate();
-                      }}
-                    />
-                  </label>
-                  <label>
-                    Email
-                    <input
-                      type="email"
-                      autoComplete="email"
-                      required
-                      value={contact.email}
-                      onChange={(event) => {
-                        setContact({ ...contact, email: event.target.value });
-                        invalidateEstimate();
-                      }}
-                    />
-                  </label>
-                  <label>
-                    Phone
-                    <input
-                      type="tel"
-                      autoComplete="tel"
-                      required
-                      value={contact.phone}
-                      onChange={(event) => {
-                        setContact({ ...contact, phone: event.target.value });
-                        invalidateEstimate();
-                      }}
-                    />
-                  </label>
-                </div>
-                <label className={styles.consent}>
-                  <input
-                    type="checkbox"
-                    required
-                    checked={consent}
-                    onChange={(event) => setConsent(event.target.checked)}
-                  />
-                  I agree that Eco-Home Services may use my information to respond to this estimate request.
-                </label>
+                <EstimateContactFields
+                  value={contact}
+                  onChange={(field, value) => {
+                    setContact((current) => ({ ...current, [field]: value }));
+                    invalidateEstimate();
+                  }}
+                  consent={consent}
+                  onConsentChange={setConsent}
+                  requireAddress
+                />
                 <button type="submit" className={styles.submitButton} disabled={isSending}>
                   {isSending ? "Sending request..." : "Get my estimate"}
                 </button>
@@ -500,7 +450,7 @@ export function SodServicePage() {
         <section className={styles.serviceArea}>
           <h2>Serving Ottawa and surrounding communities.</h2>
           <p>Ottawa, Kanata, Barrhaven, Orléans, Nepean and nearby areas. Call or text <a href="tel:+13433140177">343-314-0177</a> to discuss your lawn.</p>
-          <Link href="/#contact">Contact Eco-Home Services</Link>
+          <Link href="/contact">Contact Eco-Home Services</Link>
         </section>
       </main>
       <footer className={styles.footer}>

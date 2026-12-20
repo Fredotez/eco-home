@@ -127,7 +127,7 @@ export default function HandymanPage() {
             </p>
             <div className={styles.heroActions}>
               <a href="tel:+13433140177">Call or text 343-314-0177</a>
-              <Link href="/#contact">Request a visit</Link>
+              <Link href="/contact">Request a visit</Link>
             </div>
             <strong>$95 per hour · 2-hour minimum ($190)</strong>
           </div>

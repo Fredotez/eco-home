@@ -40,6 +40,7 @@ export function RealtorPartnerSection() {
   const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [consent, setConsent] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -64,6 +65,7 @@ export function RealtorPartnerSection() {
           phone: form.phone,
           service: "Realtor Partnership Request",
           message,
+          consent,
         }),
       });
       const data = await response.json().catch(() => ({}));
@@ -195,9 +197,13 @@ export function RealtorPartnerSection() {
           />
         </label>
         <label className={styles.consentField}>
-          <input type="checkbox" required />
-          I agree that Eco-Home Services may contact me about this partnership
-          request.
+          <input
+            type="checkbox"
+            required
+            checked={consent}
+            onChange={(event) => setConsent(event.target.checked)}
+          />
+          I agree that Eco-Home Services may contact me about this partnership request.
         </label>
         <button
           type="submit"

@@ -6,21 +6,36 @@ import { useEffect, useRef, useState } from "react";
 import styles from "../app/page.module.css";
 import { QuoteCartWidget } from "./QuoteCartWidget";
 
-const serviceLinks = [
-  { label: "Moving", href: "/moving" },
-  { label: "Fence Installation", href: "/fence-installation" },
-  { label: "Interlock", href: "/interlock" },
-  { label: "Painting", href: "/#service-premium-painting-services" },
-  { label: "Sod Installation", href: "/sod" },
-  { label: "Driveway Sealing", href: "/driveway-sealing" },
-  { label: "Cleaning", href: "/#services" },
-  { label: "Junk Removal", href: "/moving#junk-removal" },
+const serviceGroups = [
   {
-    label: "Delivery",
-    href: "/moving#delivery",
+    title: "Moving & logistics",
+    links: [
+      { label: "Moving services", href: "/moving" },
+      { label: "Item delivery", href: "/moving#delivery" },
+      { label: "Junk removal", href: "/moving#junk-removal" },
+      { label: "Commercial services", href: "/commercial" },
+    ],
   },
-  { label: "Handyman & Senior Assistance", href: "/handyman" },
-  { label: "Seasonal Services", href: "/#service-seasonal-maintenance" },
+  {
+    title: "Outdoor services",
+    links: [
+      { label: "Fence installation", href: "/fence-installation" },
+      { label: "Interlock & paver sealing", href: "/interlock" },
+      { label: "Sod & lawn restoration", href: "/sod" },
+      { label: "Driveway sealing", href: "/driveway-sealing" },
+    ],
+  },
+  {
+    title: "Home & property care",
+    links: [
+      { label: "All services", href: "/services" },
+      { label: "Handyman & senior assistance", href: "/handyman" },
+      { label: "Cleaning services", href: "/cleaning" },
+      { label: "Painting services", href: "/services#service-premium-painting-services" },
+      { label: "Seasonal services", href: "/services#service-seasonal-maintenance" },
+      { label: "Request a quote", href: "/contact" },
+    ],
+  },
 ];
 
 export function HomeHeader() {
@@ -56,6 +71,21 @@ export function HomeHeader() {
   function closeMenus() {
     setServicesOpen(false);
     setMenuOpen(false);
+  }
+
+  function handleServicesMouseEnter() {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      setServicesOpen(true);
+    }
+  }
+
+  function handleServicesMouseLeave() {
+    if (
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !headerRef.current?.contains(document.activeElement)
+    ) {
+      setServicesOpen(false);
+    }
   }
 
   return (
@@ -94,15 +124,32 @@ export function HomeHeader() {
           <Link href="/" onClick={closeMenus}>
             Home
           </Link>
-          <div className={styles.servicesMenu}>
+          <div
+            className={styles.servicesMenu}
+            onMouseEnter={handleServicesMouseEnter}
+            onMouseLeave={handleServicesMouseLeave}
+          >
             <button
               className={styles.menuToggle}
               type="button"
               aria-expanded={servicesOpen}
               aria-controls="services-menu"
-              onClick={() => setServicesOpen((open) => !open)}
+              onClick={() =>
+                setServicesOpen((open) =>
+                  window.matchMedia("(hover: hover) and (pointer: fine)").matches
+                    ? true
+                    : !open,
+                )
+              }
             >
-              Services <span aria-hidden="true">⌄</span>
+              Services
+              <svg
+                className={styles.menuChevron}
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+              >
+                <path d="m3 6 5 5 5-5" />
+              </svg>
             </button>
             <div
               id="services-menu"
@@ -113,34 +160,46 @@ export function HomeHeader() {
               }
               aria-hidden={!servicesOpen}
             >
-              {serviceLinks.map((service) => (
-                <Link
-                  key={service.label}
-                  href={service.href}
-                  tabIndex={servicesOpen ? 0 : -1}
-                  onClick={closeMenus}
-                >
-                  {service.label}
-                </Link>
+              {serviceGroups.map((group) => (
+                <section className={styles.menuGroup} key={group.title}>
+                  <p>{group.title}</p>
+                  {group.links.map((service) => (
+                    <Link
+                      key={service.label}
+                      href={service.href}
+                      tabIndex={servicesOpen ? 0 : -1}
+                      onClick={closeMenus}
+                    >
+                      {service.label}
+                    </Link>
+                  ))}
+                </section>
               ))}
             </div>
           </div>
-          <Link href="/#commercial" onClick={closeMenus}>
+          <Link href="/commercial" onClick={closeMenus}>
             Commercial
           </Link>
-          <Link href="/#realtor-partners" onClick={closeMenus}>
+          <Link href="/realtor-partners" onClick={closeMenus}>
             Realtor Partners
           </Link>
           <Link href="/blog" onClick={closeMenus}>
             Tips &amp; Guides
           </Link>
-          <Link href="/#contact" onClick={closeMenus}>
+          <Link href="/contact" onClick={closeMenus}>
             Contact
+          </Link>
+          <Link
+            href="/contact"
+            className={styles.mobileQuoteLink}
+            onClick={closeMenus}
+          >
+            Get a Free Quote
           </Link>
         </nav>
 
         <Link
-          href="/#contact"
+          href="/contact"
           className={styles.primaryCta}
           onClick={closeMenus}
         >
@@ -151,9 +210,16 @@ export function HomeHeader() {
           type="button"
           aria-controls="primary-navigation"
           aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? "Close" : "Menu"}
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            {menuOpen ? (
+              <path d="m6 6 12 12M18 6 6 18" />
+            ) : (
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            )}
+          </svg>
         </button>
       </header>
       <QuoteCartWidget />

@@ -80,7 +80,7 @@ export default function BlogPage() {
         ))}
       </section>
       <footer className={styles.footer}>
-        <Link href="/#contact">Request a project estimate →</Link>
+        <Link href="/contact">Request a project estimate →</Link>
         <a href={googleBusinessProfileUrl} target="_blank" rel="noopener noreferrer">
           Google Business Profile
         </a>

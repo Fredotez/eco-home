@@ -4,6 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { HomeHeader } from "./HomeHeader";
+import {
+  EstimateContactFields,
+  type EstimateContactInfo,
+} from "./EstimateContactFields";
 import { googleBusinessProfileUrl } from "../lib/siteLinks";
 import { useQuoteCart } from "../lib/quoteCart";
 import styles from "../app/moving/moving.module.css";
@@ -59,6 +63,7 @@ const quoteServices = [
   "Item delivery & logistics",
   "Junk removal & property clearing",
   "Combined moving, delivery & junk removal",
+  "Commercial office move — labour-only unloading",
 ] as const;
 
 const deliveryOptions = [
@@ -441,6 +446,7 @@ const preparationChecklist = [
 
 const includedServices = [
   "Residential and commercial moving",
+  "Labour-only unloading for commercial office moves",
   "Apartment, condo and house moves",
   "Furniture wrapping and protection",
   "Assembly and disassembly",
@@ -475,6 +481,11 @@ const movingQuestions = [
     question: "What does the hourly rate include?",
     answer:
       "The starting rate covers two movers. The truck fee and special requirements are confirmed in your quote.",
+  },
+  {
+    question: "Can you provide labour-only unloading for a commercial office move?",
+    answer:
+      "Yes. We can quote a crew to unload and place office items when your business has arranged transportation. Share the inventory, truck arrival time, access details and schedule; any truck or transportation is quoted separately.",
   },
   {
     question: "Can you help with packing?",
@@ -517,15 +528,17 @@ export function MovingServicePage() {
   const [handlingQuantities, setHandlingQuantities] = useState<
     Record<string, number>
   >({});
-  const [contact, setContact] = useState({
+  const [contact, setContact] = useState<EstimateContactInfo & { details: string }>({
     firstName: "",
     lastName: "",
     email: "",
     phone: "",
+    address: "",
     details: "",
   });
   const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const selectedCrew = crewPackages.find(
@@ -754,6 +767,7 @@ export function MovingServicePage() {
           lastName: contact.lastName,
           email: contact.email,
           phone: contact.phone,
+          consent,
           service:
             selectedService === quoteServices[0] && selectedCrew
               ? `Professional Moving Services - ${selectedCrew.name} (${moverCount} movers)`
@@ -1397,54 +1411,12 @@ export function MovingServicePage() {
                 Choose a crew package above or ask us for a recommendation.
               </p>
             ) : null}
-            <div className={styles.formGrid}>
-              <label>
-                First name
-                <input
-                  autoComplete="given-name"
-                  required
-                  value={contact.firstName}
-                  onChange={(event) =>
-                    setContact({ ...contact, firstName: event.target.value })
-                  }
-                />
-              </label>
-              <label>
-                Last name
-                <input
-                  autoComplete="family-name"
-                  required
-                  value={contact.lastName}
-                  onChange={(event) =>
-                    setContact({ ...contact, lastName: event.target.value })
-                  }
-                />
-              </label>
-              <label>
-                Email
-                <input
-                  autoComplete="email"
-                  type="email"
-                  required
-                  value={contact.email}
-                  onChange={(event) =>
-                    setContact({ ...contact, email: event.target.value })
-                  }
-                />
-              </label>
-              <label>
-                Phone
-                <input
-                  autoComplete="tel"
-                  type="tel"
-                  required
-                  value={contact.phone}
-                  onChange={(event) =>
-                    setContact({ ...contact, phone: event.target.value })
-                  }
-                />
-              </label>
-            </div>
+            <EstimateContactFields
+              value={contact}
+              onChange={(field, value) => setContact((current) => ({ ...current, [field]: value }))}
+              consent={consent}
+              onConsentChange={setConsent}
+            />
             {isMovingQuote ? (
             <>
               <label>
@@ -1583,7 +1555,9 @@ export function MovingServicePage() {
                 ? "Delivery items, locations and access"
                 : selectedService === quoteServices[2]
                   ? "Items to remove and property access"
-                  : "Move details, timing or special items"}
+                    : selectedService === quoteServices[4]
+                      ? "Commercial office unload details"
+                      : "Move details, timing or special items"}
               <textarea
                 rows={4}
                 placeholder={
@@ -1591,7 +1565,9 @@ export function MovingServicePage() {
                     ? "Include item names and quantities, dimensions, pickup and drop-off locations, stairs or elevator access, parking, multi-stop or assembly needs, and preferred date."
                     : selectedService === quoteServices[2]
                       ? "List items and quantities, share approximate volume and photos by email, and include stairs, parking, access constraints, and preferred date."
-                      : "Include item type and quantity, make/model, weight, dimensions, both locations, stairs and elevator access, tight turns, disassembly needs, preferred date and any other details."
+                        : selectedService === quoteServices[4]
+                          ? "Include the office address, inventory, truck arrival time, elevator or stair access, placement needs and schedule. Labour-only unloading does not include transportation."
+                          : "Include item type and quantity, make/model, weight, dimensions, both locations, stairs and elevator access, tight turns, disassembly needs and preferred date."
                 }
                 value={contact.details}
                 onChange={(event) =>
@@ -1634,10 +1610,10 @@ export function MovingServicePage() {
         <span>Moving · Delivery · Junk Removal · Property Services</span>
         <span>Ottawa, Gatineau and surrounding communities</span>
         <nav aria-label="Footer navigation">
-          <Link href="/#services">Services</Link>
-          <Link href="/#realtor-partners">Realtor Partners</Link>
+          <Link href="/services">Services</Link>
+          <Link href="/realtor-partners">Realtor Partners</Link>
           <Link href="/blog">Tips &amp; Guides</Link>
-          <Link href="/#contact">Contact</Link>
+          <Link href="/contact">Contact</Link>
           <a href={googleBusinessProfileUrl} target="_blank" rel="noopener noreferrer">
             Google Business Profile
           </a>

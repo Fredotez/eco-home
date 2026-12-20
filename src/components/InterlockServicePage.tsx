@@ -5,6 +5,10 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { googleBusinessProfileUrl } from "../lib/siteLinks";
 import { useQuoteCart } from "../lib/quoteCart";
+import {
+  EstimateContactFields,
+  type EstimateContactInfo,
+} from "./EstimateContactFields";
 import pageStyles from "../app/moving/moving.module.css";
 import styles from "../app/interlock/interlock.module.css";
 
@@ -178,11 +182,7 @@ const quoteFactors = [
   "Weather and drying conditions",
 ];
 
-type QuoteForm = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone: string;
+type QuoteForm = EstimateContactInfo & {
   service: string;
   finish: string;
   details: string;
@@ -196,6 +196,7 @@ export function InterlockServicePage() {
     lastName: "",
     email: "",
     phone: "",
+    address: "",
     service: "Interlock installation",
     finish: "Natural matte",
     details: "",
@@ -203,6 +204,7 @@ export function InterlockServicePage() {
   });
   const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [cartMessage, setCartMessage] = useState("");
 
@@ -239,9 +241,11 @@ export function InterlockServicePage() {
       details: [
         `Requested work: ${form.service}.`,
         isInstallation ? `Approximate area: ${area} sq. ft.` : "",
+        form.address.trim() ? `Project address: ${form.address.trim()}.` : "",
         `Preferred finish: ${form.finish}.`,
         form.details.trim() ? `Project details: ${form.details.trim()}` : "",
         installEstimate === null ? "Custom pricing to be confirmed after site review." : "Installation pricing starts at $25 per sq. ft.; final pricing depends on scope and site conditions.",
+        "Final pricing requires an in-person site review.",
       ].filter(Boolean).join("\n"),
     });
     setCartMessage("Added to your quote cart. Continue adding projects or submit your combined request from the cart.");
@@ -251,6 +255,13 @@ export function InterlockServicePage() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+    if (
+      form.service === "Interlock installation" &&
+      (!Number.isFinite(area) || area <= 0)
+    ) {
+      setError("Enter the approximate project area to calculate a starting estimate.");
+      return;
+    }
     setIsSending(true);
 
     const message = [
@@ -258,6 +269,7 @@ export function InterlockServicePage() {
       form.area ? `Approximate installation area: ${form.area} sq. ft.` : "",
       `Preferred sealer finish: ${form.finish}`,
       form.details.trim(),
+      "Final pricing requires an in-person site review.",
     ]
       .filter(Boolean)
       .join("\n\n");
@@ -271,8 +283,11 @@ export function InterlockServicePage() {
           lastName: form.lastName,
           email: form.email,
           phone: form.phone,
+          address: form.address,
           service: "Interlock Installation & Paver Sealing",
+          services: ["Interlock Installation & Paver Sealing"],
           message,
+          consent,
         }),
       });
       const data = await response.json().catch(() => ({}));
@@ -314,7 +329,7 @@ export function InterlockServicePage() {
           />
         </Link>
         <nav className={pageStyles.navigation} aria-label="Main navigation">
-          <Link href="/#services">All Services</Link>
+          <Link href="/services">All Services</Link>
           <a href="#included">Interlock Services</a>
           <a href="#quote">Get a Quote</a>
         </nav>
@@ -556,54 +571,6 @@ export function InterlockServicePage() {
 
           <form className={pageStyles.quoteForm} onSubmit={handleSubmit}>
             <h3>Request an interlock estimate</h3>
-            <div className={pageStyles.formGrid}>
-              <label>
-                First name
-                <input
-                  autoComplete="given-name"
-                  required
-                  value={form.firstName}
-                  onChange={(event) =>
-                    setForm({ ...form, firstName: event.target.value })
-                  }
-                />
-              </label>
-              <label>
-                Last name
-                <input
-                  autoComplete="family-name"
-                  required
-                  value={form.lastName}
-                  onChange={(event) =>
-                    setForm({ ...form, lastName: event.target.value })
-                  }
-                />
-              </label>
-              <label>
-                Email
-                <input
-                  autoComplete="email"
-                  type="email"
-                  required
-                  value={form.email}
-                  onChange={(event) =>
-                    setForm({ ...form, email: event.target.value })
-                  }
-                />
-              </label>
-              <label>
-                Phone
-                <input
-                  autoComplete="tel"
-                  type="tel"
-                  required
-                  value={form.phone}
-                  onChange={(event) =>
-                    setForm({ ...form, phone: event.target.value })
-                  }
-                />
-              </label>
-            </div>
             <label>
               Service
               <select
@@ -661,6 +628,13 @@ export function InterlockServicePage() {
                 }
               />
             </label>
+            <EstimateContactFields
+              value={form}
+              onChange={(field, value) => setForm((current) => ({ ...current, [field]: value }))}
+              consent={consent}
+              onConsentChange={setConsent}
+              requireAddress
+            />
             <button
               className={pageStyles.button}
               type="button"

@@ -4,12 +4,14 @@ import { useState } from "react";
 import styles from "../app/page.module.css";
 import type { ServiceItem } from "../types/home";
 import type { QuoteProject } from "../lib/quoteCart";
+import { requiresOnsiteEstimateAddress } from "../lib/estimateRules";
 
 type FormState = {
   firstName: string;
   lastName: string;
   email: string;
   phone: string;
+  address: string;
   services: string[];
   message: string;
 };
@@ -30,12 +32,17 @@ export function ContactForm({
     lastName: "",
     email: "",
     phone: "",
+    address: "",
     services: [],
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [consent, setConsent] = useState(false);
+  const needsOnsiteAddress = requiresOnsiteEstimateAddress(
+    quoteCart.map((project) => project.service),
+  );
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
@@ -47,12 +54,14 @@ export function ContactForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          service: quoteCart.length > 0
-            ? [...new Set(quoteCart.map((project) => project.service))].join(", ")
-            : selectedService?.title ?? "",
+          consent,
+          address: needsOnsiteAddress ? form.address : "",
           services: quoteCart.length > 0
             ? [...new Set(quoteCart.map((project) => project.service))]
             : selectedService ? [selectedService.title] : [],
+          service: quoteCart.length > 0
+            ? [...new Set(quoteCart.map((project) => project.service))].join(", ")
+            : selectedService?.title ?? "",
           message: [
             form.message,
             quoteCart.length > 0
@@ -105,6 +114,21 @@ export function ContactForm({
           </label>
         </div>
 
+        {needsOnsiteAddress ? (
+          <label className={styles.formField}>
+            Project address for the final in-person quote
+            <input
+              className={styles.formInput}
+              type="text"
+              autoComplete="street-address"
+              placeholder="Street address, city and postal code"
+              required
+              value={form.address}
+              onChange={(event) => setForm({ ...form, address: event.target.value })}
+            />
+          </label>
+        ) : null}
+
         <fieldset className={styles.formFieldSet}>
           <legend className={styles.formFieldSetLegend}>Requested services</legend>
           <div className={styles.quoteServiceChoices}>
@@ -141,9 +165,14 @@ export function ContactForm({
         </label>
 
         <label className={styles.consentField}>
-          <input type="checkbox" required />
-          I agree that Eco-Home Services may use my information to respond to
-          this request.
+          <input
+            type="checkbox"
+            required
+            checked={consent}
+            onChange={(event) => setConsent(event.target.checked)}
+          />
+          I agree to send my contact information and estimate details to
+          Eco-Home Services so the team can prepare my quote and contact me.
         </label>
 
         <button type="submit" disabled={isSending} aria-busy={isSending} className={styles.submitButton}>

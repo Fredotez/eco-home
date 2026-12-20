@@ -21,10 +21,11 @@ export const services: ServiceItem[] = [
     {
         title: "Moving & Transition Support",
         description:
-            "We help make your move smooth from start to finish—without the stress. Whether you're relocating or preparing a space, we handle the heavy lifting and setup so you can focus on settling in.",
+            "We support local residential and commercial office moves, including labour-only unloading when your transportation is arranged separately. Our team handles the heavy lifting and setup so you can focus on settling in.",
         offerings: [
             "Expert in large, medium, and small moves, both locally and long-distance",
-            "Skilled moving labor for loading and unloading",
+            "Commercial office relocations and labour-only unloading",
+            "Skilled moving labour for loading and unloading",
             "Reliable individual item transport",
             "Packing, unpacking, and organization services",
         ],
@@ -77,6 +78,21 @@ export const services: ServiceItem[] = [
         image: "/img/Delivery.jpg",
         alt: "Item delivery and commercial logistics",
         href: "/moving#delivery",
+    },
+    {
+        title: "Cleaning Services",
+        description:
+            "Cleaning for homes, offices and commercial properties, including construction and post-construction cleanup. We review the space, scope and timing before quoting.",
+        offerings: [
+            "Residential cleaning requests",
+            "Commercial office cleaning",
+            "Commercial construction and post-construction cleaning",
+            "Custom quotes based on site scope and schedule",
+        ],
+        priceEstimate: "Custom quote",
+        image: "/img/Repairs2.jpg",
+        alt: "Commercial renovation site before construction cleanup",
+        href: "/cleaning",
     },
     {
         title: "Premium Painting Services",

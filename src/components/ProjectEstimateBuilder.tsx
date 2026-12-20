@@ -2,11 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useQuoteCart } from "../lib/quoteCart";
 import type { ServiceItem } from "../types/home";
 import styles from "../app/project-estimate/project-estimate.module.css";
 import { HomeHeader } from "./HomeHeader";
+import {
+  EstimateContactFields,
+  type EstimateContactInfo,
+} from "./EstimateContactFields";
+import { requiresOnsiteEstimateAddress } from "../lib/estimateRules";
 
 const paintingPackages = [
   { name: "Single room", price: 650 },
@@ -32,7 +37,17 @@ export function ProjectEstimateBuilder({ service }: { service: ServiceItem }) {
   const [gateCount, setGateCount] = useState("0");
   const [drivewayArea, setDrivewayArea] = useState("");
   const [drivewayCondition, setDrivewayCondition] = useState("Good condition");
+  const [contact, setContact] = useState<EstimateContactInfo>({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    address: "",
+  });
+  const [consent, setConsent] = useState(false);
   const [added, setAdded] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState("");
 
   const isPainting = service.title === "Premium Painting Services";
@@ -42,6 +57,7 @@ export function ProjectEstimateBuilder({ service }: { service: ServiceItem }) {
   const isDriveway = service.title === "Driveway Sealing";
   const isHourly = isHomeImprovement || isSeasonal;
   const isFixedPackage = isPainting;
+  const requiresAddress = requiresOnsiteEstimateAddress([service.title]);
   const selectedPackage = paintingPackages.find((item) => item.name === packageName) ?? paintingPackages[0];
   const estimatedHours = Number(hours);
   const rateRange = isHomeImprovement ? [120, 220] : [120, 200];
@@ -51,14 +67,16 @@ export function ProjectEstimateBuilder({ service }: { service: ServiceItem }) {
       ? `${formatCurrency(rateRange[0] * estimatedHours)}–${formatCurrency(rateRange[1] * estimatedHours)} before HST`
       : undefined;
 
-  function addEstimate() {
-    setError("");
+  function isEstimateValid() {
     if (isHourly && (!Number.isSafeInteger(estimatedHours) || estimatedHours < 1)) {
       setError("Enter a whole number of hours greater than zero.");
-      return;
+      return false;
     }
+    return true;
+  }
 
-    const projectDetails = [
+  function getProjectDetails() {
+    return [
       isPainting ? `Selected package: ${selectedPackage.name}.` : "",
       isHourly ? `Planning duration: ${estimatedHours} hours.` : "",
       isFence ? `Fence material: ${fenceMaterial}.` : "",
@@ -66,14 +84,64 @@ export function ProjectEstimateBuilder({ service }: { service: ServiceItem }) {
       isFence ? `Number of gates: ${gateCount}.` : "",
       isDriveway && drivewayArea ? `Approximate driveway area: ${drivewayArea} sq. ft.` : "",
       isDriveway ? `Asphalt condition: ${drivewayCondition}.` : "",
+      contact.address.trim() ? `Project address: ${contact.address.trim()}.` : "",
+      requiresAddress ? "Final pricing requires an in-person site review." : "",
       details.trim() ? `Project details: ${details.trim()}` : "",
       !isFixedPackage && !isHourly
         ? "Custom scope requested; final pricing requires review."
         : "",
     ].filter(Boolean).join("\n");
+  }
 
-    addProject({ service: service.title, estimate, details: projectDetails || "Project details to follow." });
+  function addEstimate() {
+    setError("");
+    if (!isEstimateValid()) return;
+
+    addProject({
+      service: service.title,
+      estimate,
+      details: getProjectDetails() || "Project details to follow.",
+    });
     setAdded(true);
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setSubmitted(false);
+    if (!isEstimateValid()) return;
+
+    setIsSending(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: contact.firstName,
+          lastName: contact.lastName,
+          email: contact.email,
+          phone: contact.phone,
+          address: requiresAddress ? contact.address : "",
+          service: service.title,
+          services: [service.title],
+          consent,
+          message: [
+            `Preliminary estimate: ${estimate ?? "Custom quote required"}.`,
+            getProjectDetails(),
+          ].filter(Boolean).join("\n\n"),
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setError(data?.error || "We could not send your estimate. Please try again.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError("We could not send your estimate. Please check your connection and try again.");
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
@@ -104,11 +172,11 @@ export function ProjectEstimateBuilder({ service }: { service: ServiceItem }) {
             <h2>Plan the work you need.</h2>
             <p>
               Where published rates are available, this tool provides a
-              preliminary estimate. Custom-priced work is added to your cart
-              for a tailored quote without guessing at a price.
+              preliminary estimate. You can send your estimate to our team for
+              review or add it to your quote cart.
             </p>
           </div>
-          <div className={styles.form}>
+          <form className={styles.form} onSubmit={handleSubmit}>
             {isPainting ? (
               <label>
                 Painting package
@@ -189,13 +257,24 @@ export function ProjectEstimateBuilder({ service }: { service: ServiceItem }) {
               <strong>{estimate ?? "Custom quote required"}</strong>
               <small>Final price is confirmed by Eco-Home Services after scope review.</small>
             </div>
+            <EstimateContactFields
+              value={contact}
+              onChange={(field, value) => setContact((current) => ({ ...current, [field]: value }))}
+              consent={consent}
+              onConsentChange={setConsent}
+              requireAddress={requiresAddress}
+            />
             <button type="button" className={styles.addButton} onClick={addEstimate}>
               Add this project to my quote
             </button>
+            <button type="submit" className={styles.addButton} disabled={isSending} aria-busy={isSending}>
+              {isSending ? "Sending estimate..." : "Send estimate to Eco-Home Services"}
+            </button>
             {error ? <p className={styles.error} role="alert">{error}</p> : null}
             {added ? <p className={styles.success} role="status">Added to your quote cart. You can continue adding projects.</p> : null}
-            <Link className={styles.backLink} href="/#services">Back to all services</Link>
-          </div>
+            {submitted ? <p className={styles.success} role="status">Thanks! Your estimate details were sent to Eco-Home Services.</p> : null}
+            <Link className={styles.backLink} href="/services">Back to all services</Link>
+          </form>
         </section>
       </main>
     </div>
