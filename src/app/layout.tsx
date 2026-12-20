@@ -14,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Eco-Home Services | Ottawa Home Services",
-  description: "Reliable moving, property care, home improvement and seasonal services in Ottawa.",
+  title: "Eco-Home Services | Ottawa Home & Property Services",
+  description:
+    "Ottawa home and commercial services: moving, cleaning, handyman repairs, fencing, interlock, lawn restoration, driveway sealing, junk removal and delivery.",
 };
 
 const hubspotTrackingId = process.env.NEXT_PUBLIC_HUBSPOT_TRACKING_ID ?? "343410852";

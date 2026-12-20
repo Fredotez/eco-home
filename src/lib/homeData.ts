@@ -21,16 +21,33 @@ export const services: ServiceItem[] = [
     {
         title: "Moving & Transition Support",
         description:
-            "We help make your move smooth from start to finish—without the stress. Whether you're relocating or preparing a space, we handle the heavy lifting and setup so you can focus on settling in.",
+            "We support local residential and commercial office moves, including labour-only unloading when your transportation is arranged separately. Our team handles the heavy lifting and setup so you can focus on settling in.",
         offerings: [
             "Expert in large, medium, and small moves, both locally and long-distance",
-            "Skilled moving labor for loading and unloading",
+            "Commercial office relocations and labour-only unloading",
+            "Skilled moving labour for loading and unloading",
             "Reliable individual item transport",
             "Packing, unpacking, and organization services",
         ],
         priceEstimate: "From $120/hr",
         image: "/img/Moving.jpg",
         alt: "Moving labor and transition support",
+        href: "/moving",
+    },
+    {
+        title: "Interlock Installation & Paver Sealing",
+        description:
+            "Build patios, walkways and entrances with careful base preparation, or refresh existing pavers with cleaning, joint re-sanding and sealing.",
+        offerings: [
+            "Patios, walkways and front entrances",
+            "Excavation and compacted base preparation",
+            "Grading and drainage planning",
+            "Interlock cleaning, re-sanding and paver sealing",
+        ],
+        priceEstimate: "From $25/sq. ft.",
+        image: "/img/Interlock-Hero.png",
+        alt: "Finished interlock paver driveway at a brick home",
+        href: "/interlock",
     },
     {
         title: "Junk Removal & Property Clearing",
@@ -45,20 +62,37 @@ export const services: ServiceItem[] = [
         priceEstimate: "From $149",
         image: "/img/Junk.jpeg",
         alt: "Junk removal and property clearing",
+        href: "/moving#junk-removal",
     },
     {
         title: "Item Delivery & Commercial Logistics",
         description:
             "Pickup, transportation, and delivery for residential and commercial items throughout Ottawa and surrounding areas.",
         offerings: [
-            "Single item delivery from $149",
+            "Single item delivery from $150",
             "Small commercial delivery from $249",
             "Large commercial delivery from $599",
             "White-glove, room-of-choice, and after-hours delivery options",
         ],
-        priceEstimate: "From $149",
+        priceEstimate: "From $150",
         image: "/img/Delivery.jpg",
         alt: "Item delivery and commercial logistics",
+        href: "/moving#delivery",
+    },
+    {
+        title: "Cleaning Services",
+        description:
+            "Cleaning for homes, offices and commercial properties, including construction and post-construction cleanup. We review the space, scope and timing before quoting.",
+        offerings: [
+            "Residential cleaning requests",
+            "Commercial office cleaning",
+            "Commercial construction and post-construction cleaning",
+            "Custom quotes based on site scope and schedule",
+        ],
+        priceEstimate: "Custom quote",
+        image: "/img/Repairs2.jpg",
+        alt: "Commercial renovation site before construction cleanup",
+        href: "/cleaning",
     },
     {
         title: "Premium Painting Services",
@@ -75,17 +109,18 @@ export const services: ServiceItem[] = [
         alt: "Premium painting services",
     },
     {
-        title: "Repairs & Handyman Work",
+        title: "Handyman & Senior Home Assistance",
         description:
-            "Reliable help for the fixes and upgrades that keep your home functioning properly.",
+            "Straightforward minor home repairs and respectful senior home assistance at a clear hourly rate.",
         offerings: [
-            "General home repairs",
-            "Installations (fixtures, shelves, hardware)",
-            "Furniture assembly (IKEA and more) and TV mounting",
+            "Minor repairs, adjustments and installations",
+            "Everyday household and seasonal assistance for older adults",
+            "Flexible 2-hour, half-day and full-day bookings",
         ],
-        priceEstimate: "$90–$160/hr",
+        priceEstimate: "$95/hr · 2-hour minimum",
         image: "/img/Repairs.jpg",
-        alt: "Repairs and handyman work",
+        alt: "Home handyman repairs and assistance",
+        href: "/handyman",
     },
     {
         title: "Home Improvement Projects",
@@ -103,20 +138,6 @@ export const services: ServiceItem[] = [
         imagePosition: "center 40%",
     },
     {
-        title: "Outdoor & Yard Services",
-        description:
-            "Keep your property looking its best with efficient, seasonal outdoor work.",
-        offerings: [
-            "Yard clean-up and maintenance",
-            "Landscaping solutions including sod installation, interlocking, and garden design",
-            "Outdoor setup and takedown",
-        ],
-        priceEstimate: "$110–$190 per hour",
-        image: "/img/LawnCare.jpeg",
-        alt: "Outdoor and yard maintenance",
-        imagePosition: "center 48%",
-    },
-    {
         title: "Seasonal Maintenance",
         description:
             "Stay ahead of the weather with services designed to protect your home year-round.",
@@ -132,46 +153,51 @@ export const services: ServiceItem[] = [
         imagePosition: "center center",
     },
     {
-        title: "Property Turnover & Prep",
+        title: "Sod Installation & Lawn Restoration",
         description:
-            "Perfect for landlords, sellers, or renters—get spaces ready quickly and professionally.",
+            "Replace a dead or damaged lawn with careful turf removal, soil preparation, premium sod and practical aftercare guidance.",
         offerings: [
-            "Rental turnover clean-up",
-            "Staging support prep",
-            "Repairs and touch-ups before move-in, between occupants, or pre-sale",
+            "Old lawn removal and disposal",
+            "Soil preparation, topsoil and leveling",
+            "Premium Kentucky bluegrass sod installation",
+            "Watering instructions and establishment follow-up",
         ],
-        priceEstimate: "From $150 per visit",
-        image: "/img/Lawn.jpeg",
-        alt: "Property turnover and prep",
-        imagePosition: "center 42%",
+        priceEstimate: "From $3.75/sq. ft.",
+        image: "/img/LawnCare.jpeg",
+        alt: "Freshly maintained green lawn",
+        imagePosition: "center 48%",
+        href: "/sod",
     },
     {
-        title: "Home Organization & Setup",
+        title: "Driveway Sealing",
         description:
-            "Create functional, organized spaces that make everyday living easier.",
+            "Refresh and protect asphalt with driveway cleaning, surface preparation and professional sealcoating.",
         offerings: [
-            "Room setup and organization",
-            "Building or organizing closets, shelves, cabinets, or other storage solutions",
-            "Decluttering support",
+            "Driveway condition and surface assessment",
+            "Cleaning and preparation before sealcoating",
+            "Asphalt sealer application for a refreshed finish",
+            "Project-specific recommendations and aftercare guidance",
         ],
-        priceEstimate: "$100–$170 per hour",
-        image: "/img/Ciment.jpeg",
-        alt: "Home organization and setup",
-        imagePosition: "center 38%",
+        priceEstimate: "Free project estimate",
+        image: "/img/DrivewayLay.jpeg",
+        alt: "Residential driveway prepared for sealing",
+        imagePosition: "center 48%",
+        href: "/driveway-sealing",
     },
     {
-        title: "On-Demand Labour Support",
+        title: "Fence Installation",
         description:
-            "Extra hands when you need them—no project too small.",
+            "Install a fence that suits your property, privacy needs and style—from low-maintenance PVC to classic wood and chain-link.",
         offerings: [
-            "General labour help",
-            "Event or project assistance",
-            "Flexible hourly support",
+            "PVC, chain-link and wood fence installation",
+            "Aluminum, picket, privacy and semi-private options",
+            "Gates, posts, layout planning and fence repairs",
         ],
-        priceEstimate: "$95–$150 per hour",
-        image: "/img/Ciment.jpeg",
-        alt: "On-demand labour support",
+        priceEstimate: "Free project estimate",
+        image: "/img/DrivewayLay.jpeg",
+        alt: "Residential property ready for a new fence",
         imagePosition: "center 42%",
+        href: "/fence-installation",
     },
     {
         title: "Custom & Special Projects",
@@ -214,9 +240,9 @@ export const whyChoose: WhyChooseItem[] = [
 ];
 
 export const contactSection: ContactSection = {
-    heading: "Ready to improve your home?",
+    heading: "Tell us what your property needs.",
     description:
-        "Contact Eco-Home for a free estimate on moving, home improvements, property care, or seasonal services.",
+        "Share the service, location, approximate size and timing. Photos and measurements help us prepare a more useful first response.",
     phone: "+1 (343) 314-0177",
     email: "info@ecohomeservices.ca",
     requestOptions: services.map((service) => service.title),

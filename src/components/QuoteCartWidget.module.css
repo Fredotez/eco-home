@@ -1,0 +1,82 @@
+.button {
+  position: fixed;
+  z-index: 80;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 12px 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #123f31;
+  box-shadow: 0 14px 38px rgba(11, 56, 43, .28);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.button b {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #a0df46;
+  color: #123f31;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(7, 29, 21, .48);
+}
+
+.drawer {
+  width: min(440px, calc(100vw - 24px));
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 26px;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: -18px 0 55px rgba(7, 29, 21, .22);
+}
+
+.header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dde7df;
+}
+
+.header p {
+  margin: 0 0 4px;
+  color: #5d922a;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.header h2 { margin: 0; color: #123f31; font-size: 28px; }
+.header button { width: 38px; height: 38px; border: 1px solid #dce6df; border-radius: 50%; background: #fff; color: #3e5a4e; cursor: pointer; font-size: 24px; }
+.items { display: grid; gap: 10px; padding: 18px 0; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 13px; border: 1px solid #e1e8e2; border-radius: 9px; }
+.item h3 { margin: 0 0 5px; color: #183227; font-size: 14px; }
+.item strong { color: #39701c; font-size: 12px; }
+.item p { margin: 8px 0 0; color: #64736d; font-size: 12px; line-height: 1.5; white-space: pre-line; }
+.item > button { align-self: start; border: 0; background: transparent; color: #8a4737; cursor: pointer; font: inherit; font-size: 11px; font-weight: 800; }
+.submit { display: flex; min-height: 48px; align-items: center; justify-content: center; border-radius: 9px; background: #69aa28; color: #fff; font-size: 13px; font-weight: 800; text-align: center; text-decoration: none; }
+
+@media (max-width: 680px) {
+  .button { right: 14px; bottom: 14px; }
+  .drawer { width: min(360px, calc(100vw - 12px)); padding: 20px 16px; }
+}

@@ -14,6 +14,7 @@ export interface ServiceItem {
     image: string;
     alt: string;
     imagePosition?: string;
+    href?: string;
 }
 
 export interface StatItem {
