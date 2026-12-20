@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { SodServicePage } from "../../components/SodServicePage";
 
 export const metadata: Metadata = {
-  title: "Sod Installation & Lawn Restoration Ottawa | Eco-Home Services",
+  title: "Sod Installation & Lawn Replacement Ottawa",
   description:
-    "Replace a dead or damaged lawn with sod removal, soil preparation and premium sod installation in Ottawa. Explore packages and request an estimate.",
+    "Restore your Ottawa lawn with old grass removal, soil preparation, grading and premium sod installation. Compare lawn replacement packages and request an estimate.",
 };
 
 export default function SodPage() {

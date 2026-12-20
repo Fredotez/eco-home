@@ -6,9 +6,9 @@ import { googleBusinessProfileUrl } from "../../lib/siteLinks";
 import styles from "./driveway-sealing.module.css";
 
 export const metadata: Metadata = {
-  title: "Driveway Sealing Ottawa | Eco-Home Services",
+  title: "Driveway Sealing Ottawa | Asphalt Sealcoating",
   description:
-    "Refresh and protect your asphalt driveway with professional cleaning, preparation and sealcoating from Eco-Home Services in Ottawa.",
+    "Get residential asphalt driveway sealing in Ottawa, including surface cleaning, preparation and sealcoating. Serving Kanata, Barrhaven, Orléans, Nepean and nearby areas.",
 };
 
 const benefits = [

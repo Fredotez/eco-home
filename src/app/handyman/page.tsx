@@ -7,9 +7,9 @@ import { HandymanBookingOptions } from "../../components/HandymanBookingOptions"
 import styles from "./handyman.module.css";
 
 export const metadata: Metadata = {
-  title: "Handyman & Senior Home Assistance Ottawa | Eco-Home Services",
+  title: "Handyman Services Ottawa | Home Repairs & Senior Help",
   description:
-    "Book minor home repairs or practical, respectful senior home assistance in Ottawa. $95 per hour, two-hour minimum, with flexible booking options.",
+    "Book minor home repairs, furniture assembly, installations and practical senior home assistance in Ottawa. $95 per hour with a two-hour minimum.",
 };
 
 const repairTasks = [

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { MovingServicePage } from "../../components/MovingServicePage";
 
 export const metadata: Metadata = {
-  title: "Moving, Delivery & Junk Removal Ottawa | Eco-Home Services",
+  title: "Ottawa Movers, Delivery & Junk Removal",
   description:
-    "Book moving, item delivery and junk removal in Ottawa with one local team. Compare moving rates, view delivery pricing and request a tailored quote.",
+    "Book local and residential movers, furniture delivery, commercial logistics, junk removal and property cleanouts in Ottawa and Gatineau. View pricing or request a quote.",
 };
 
 export default function MovingPage() {

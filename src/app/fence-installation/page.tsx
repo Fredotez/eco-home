@@ -6,9 +6,9 @@ import { googleBusinessProfileUrl } from "../../lib/siteLinks";
 import styles from "./fence-installation.module.css";
 
 export const metadata: Metadata = {
-  title: "Fence Installation Ottawa | PVC, Chain-Link & Wood | Eco-Home Services",
+  title: "Fence Installation Ottawa | PVC, Wood & Chain-Link",
   description:
-    "Explore PVC, chain-link, wood, aluminum and other fence installation options from Eco-Home Services in Ottawa. Request a project estimate.",
+    "Compare PVC, wood, chain-link and aluminum fence installation in Ottawa, with gate and privacy options for your property. Request a fence project estimate.",
 };
 
 const fenceTypes = [
